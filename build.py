@@ -89,6 +89,7 @@ def head(p):
 <meta property="og:locale" content="{'fr_CA' if lang=='fr' else 'en_CA'}">
 <link rel="icon" href="{PREFIX}/assets/img/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="{PREFIX}/assets/img/icon-192.png">
+<meta name="google-site-verification" content="MzZBWzvxDFctfCTLJmVtLWbYyIj6ItAB-LeKU1qOJV0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
