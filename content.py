@@ -33,6 +33,8 @@ SITE = {
          "quote_en": "My clients need lender-ready reports quickly. GNS Inspect turns them around on time and in the format lenders and CMHC expect, which keeps financing files moving.",
          "quote_fr": "Mes clients ont besoin rapidement de rapports prêts pour le prêteur. GNS Inspect les livre à temps et dans le format attendu par les prêteurs et la SCHL, ce qui fait avancer les dossiers de financement."},
     ],
+    # Google Analytics measurement ID (G-XXXXXXXXXX). Empty = no analytics and no consent banner.
+    "ga_id": "",
     "form": {"web3forms_key": "fc748eb5-2abf-4f55-82d2-b8bdfa08a531"},
 }
 
@@ -135,7 +137,8 @@ FR_STAT = {
 }
 FR_STAT_FAQ = [
     ("Mon stationnement est entièrement sur terre-plein : suis-je visé?", "Non, sauf si une portion de dalle est au-dessus d’un vide : rampe, entresol, mezzanine ou dalle sur pilotis."),
-    ("Qui peut faire la vérification annuelle?", "Le propriétaire ou son gestionnaire, à partir de notre fiche de vérification. Tout signe de détérioration doit déclencher une évaluation par un ingénieur."),
+    ("Qui peut faire la vérification annuelle?", "Le propriétaire en est responsable. Lui ou son gestionnaire peut la faire à partir de notre fiche, ou nous la confier : sur demande, nous réalisons la vérification annuelle et nous versons la fiche et les photos datées au registre. Tout signe de détérioration doit déclencher une évaluation par un ingénieur."),
+    ("Offrez-vous un forfait pour les deux vérifications?", "Oui. Sur demande, nous regroupons dans un seul mandat la vérification approfondie aux 5 ans par un ingénieur et les vérifications annuelles des années intermédiaires, avec la tenue du registre et un rappel avant chaque échéance."),
     ("Dois-je envoyer le rapport à la RBQ?", "Le rapport doit être conservé et produit sur demande. Un avis à la RBQ est obligatoire dès qu’une condition dangereuse est constatée."),
     ("L’inspection oblige-t-elle à fermer le stationnement?", "Non. Nous procédons par sections, en dehors des heures de pointe ou de nuit, en coordination avec votre gestionnaire."),
     ("Combien coûte une inspection de stationnement Loi 122?", "Le prix dépend du nombre de niveaux, de la superficie et des essais requis. Prix fixe confirmé par écrit en 24 h."),
@@ -153,6 +156,62 @@ FR_SERVICES_BODY = """
 <h3>Évaluations environnementales</h3>
 <ul><li>Phase I (CSA Z768), Phase II et III (CSA Z769)</li><li>Amiante, radon, qualité de l’air</li></ul>
 """
+FR_PRIVACY_BODY = """
+<p><em>Dernière mise à jour : décembre 2026.</em></p>
+<h2>Qui est responsable de vos renseignements</h2>
+<p>GNS Inspect, 970 Montée de Liesse, bureau 207, Montréal (Québec) H4T 1W7. Le président de GNS Inspect agit comme responsable de la protection des renseignements personnels. Pour toute question ou demande : <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a> ou <a href="tel:+15149652842">514-965-2842</a>.</p>
+<h2>Ce que nous recueillons</h2>
+<ul>
+<li><b>Demande de soumission :</b> votre nom, votre courriel, votre numéro de téléphone, l’adresse de l’immeuble et les renseignements que vous choisissez d’écrire dans le formulaire.</li>
+<li><b>Courriels et appels :</b> les renseignements que vous nous transmettez.</li>
+<li><b>Mesure d’audience :</b> seulement si vous l’acceptez dans le bandeau de consentement, des données de navigation (pages consultées, type d’appareil, région approximative). Aucun témoin de mesure n’est déposé sans votre accord.</li>
+</ul>
+<h2>Pourquoi nous les utilisons</h2>
+<p>Pour répondre à votre demande, préparer une soumission, exécuter le mandat que vous nous confiez et, si vous y consentez, mesurer la fréquentation du site. Nous ne vendons pas vos renseignements et nous ne les utilisons pas pour de la publicité ciblée.</p>
+<h2>Qui y a accès</h2>
+<p>Les membres de notre équipe qui en ont besoin pour traiter votre demande, et les fournisseurs suivants, qui agissent pour notre compte :</p>
+<ul>
+<li><b>Web3Forms</b> achemine le contenu du formulaire vers notre boîte de courriel.</li>
+<li><b>Notre hébergeur</b> conserve les fichiers du site et nos courriels.</li>
+<li><b>Google</b> fournit les polices de caractères du site et, avec votre accord, la mesure d’audience.</li>
+</ul>
+<p>Certains de ces fournisseurs traitent les renseignements à l’extérieur du Québec, notamment aux États-Unis.</p>
+<h2>Durée de conservation</h2>
+<p>Les demandes qui ne mènent pas à un mandat sont conservées au plus 24 mois. Les dossiers de mandat sont conservés selon les obligations professionnelles qui s’appliquent aux ingénieurs.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l’accès à vos renseignements, leur rectification ou leur suppression, et retirer votre consentement à la mesure d’audience en tout temps. Écrivez-nous à <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a>; nous répondons dans les 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez vous adresser à la Commission d’accès à l’information du Québec.</p>
+<h2>Sécurité</h2>
+<p>Le site est servi en HTTPS et l’accès à nos dossiers est limité aux personnes autorisées. En cas d’incident de confidentialité présentant un risque de préjudice sérieux, nous avisons les personnes concernées et la Commission d’accès à l’information.</p>
+"""
+
+EN_PRIVACY_BODY = """
+<p><em>Last updated: December 2026.</em></p>
+<h2>Who is responsible for your information</h2>
+<p>GNS Inspect, 970 Montée de Liesse, Suite 207, Montréal, Québec H4T 1W7. The president of GNS Inspect acts as the person in charge of the protection of personal information. For any question or request: <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a> or <a href="tel:+15149652842">514-965-2842</a>.</p>
+<h2>What we collect</h2>
+<ul>
+<li><b>Quote requests:</b> your name, email, phone number, the building address and whatever you choose to write in the form.</li>
+<li><b>Emails and calls:</b> the information you send us.</li>
+<li><b>Audience measurement:</b> only if you accept it in the consent banner, browsing data (pages viewed, device type, approximate region). No measurement cookie is set without your agreement.</li>
+</ul>
+<h2>Why we use it</h2>
+<p>To answer your request, prepare a quote, carry out the mandate you give us and, if you consent, measure how the site is used. We do not sell your information and we do not use it for targeted advertising.</p>
+<h2>Who has access</h2>
+<p>The members of our team who need it to handle your request, and these providers, who act on our behalf:</p>
+<ul>
+<li><b>Web3Forms</b> delivers the content of the form to our mailbox.</li>
+<li><b>Our hosting provider</b> stores the site files and our email.</li>
+<li><b>Google</b> supplies the site’s fonts and, with your agreement, audience measurement.</li>
+</ul>
+<p>Some of these providers process information outside Québec, including in the United States.</p>
+<h2>How long we keep it</h2>
+<p>Requests that do not lead to a mandate are kept for no more than 24 months. Mandate files are kept as required by the professional obligations that apply to engineers.</p>
+<h2>Your rights</h2>
+<p>You may ask to access, correct or delete your information, and withdraw your consent to audience measurement at any time. Write to <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a>; we answer within 30 days. If you are not satisfied with our answer, you may contact the Commission d’accès à l’information du Québec.</p>
+<h2>Security</h2>
+<p>The site is served over HTTPS and access to our files is limited to authorized people. If a confidentiality incident presents a risk of serious injury, we notify the people concerned and the Commission d’accès à l’information.</p>
+"""
+
 FR_CONTACT_BODY = """
 <h2>Parlez directement à un ingénieur</h2>
 <p>Téléphone : <a href="tel:+15149652842">514-965-2842</a><br>Courriel : <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a></p>
@@ -261,7 +320,8 @@ EN_STAT = {
 }
 EN_STAT_FAQ = [
     ("My garage is entirely slab-on-grade. Am I covered?", "No, unless part of a slab sits above a void: a ramp, mezzanine, split level or slab on columns."),
-    ("Who can do the annual verification?", "The owner or property manager, using our verification sheet. Any sign of deterioration must trigger an engineer evaluation."),
+    ("Who can do the annual verification?", "The owner is responsible for it. The owner or the property manager can do it with our fact sheet, or hand it to us: on request, we carry out the annual verification and file the sheet and dated photos in the register. Any sign of deterioration should trigger an assessment by an engineer."),
+    ("Do you offer a package covering both verifications?", "Yes. On request, we combine in one mandate the five-year in-depth verification by an engineer and the annual verifications in the years between, with the register kept up to date and a reminder before each deadline."),
     ("Do I have to send the report to the RBQ?", "The report must be kept and produced on request. A notice to the RBQ is mandatory as soon as a dangerous condition is found."),
     ("Does the inspection require closing the garage?", "No. We work section by section, off-peak or overnight, coordinated with your manager."),
     ("How much does a Bill 122 parking inspection cost?", "Price depends on the number of levels, area and testing required. Fixed price confirmed in writing within 24 hours."),
@@ -842,6 +902,14 @@ PAGES = [
      "meta": "Pre-purchase inspections, expert reports, structural and HVAC design, Phase I-II-III environmental assessments, condo and energy studies. Montréal engineers.",
      "content": {"crumb": "Engineering services", "h1": "A full suite of building engineering services", "lead": "Inspections, expertise, structural, building mechanical, environmental and condominium services: one engineering team, from inspection through construction oversight."}},
 
+    {"key": "confidentialite", "lang": "fr", "type": "simple",
+     "title": "Politique de confidentialité | GNS Inspect",
+     "meta": "Comment GNS Inspect recueille, utilise et protège vos renseignements personnels, et comment exercer vos droits d’accès, de rectification et de retrait.",
+     "content": {"crumb": "Confidentialité", "h1": "Politique de confidentialité", "lead": "Quels renseignements nous recueillons, pourquoi, et comment exercer vos droits.", "body": FR_PRIVACY_BODY}},
+    {"key": "confidentialite", "lang": "en", "type": "simple",
+     "title": "Privacy Policy | GNS Inspect",
+     "meta": "How GNS Inspect collects, uses and protects your personal information, and how to exercise your rights of access, correction and withdrawal.",
+     "content": {"crumb": "Privacy", "h1": "Privacy policy", "lead": "What information we collect, why, and how to exercise your rights.", "body": EN_PRIVACY_BODY}},
     {"key": "contact", "lang": "fr", "type": "simple",
      "title": "Nous joindre | GNS Inspect",
      "meta": "Joignez un ingénieur de GNS Inspect : 514-965-2842, info@gnsinspect.ca. Montréal, Laval, Rive-Sud, Rive-Nord.",

@@ -177,3 +177,12 @@ nav.main { gap: 18px; }
 /* Hero photo with a dark veil so the white text stays readable */
 .has-photo { background: linear-gradient(90deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,.80) 55%, rgba(17,17,17,.55) 100%), var(--photo) center / cover no-repeat; }
 .hero.has-photo::after { display: none; }
+
+/* consent banner */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.consent[hidden]{display:none}
+.consent p{margin:0;flex:1 1 320px;font-size:.95rem;line-height:1.45}
+.consent a{color:var(--yellow)}
+.consent div{display:flex;gap:10px}
+.consent .btn.ghost{color:#fff;border-color:#fff}
+.legal a{color:inherit}
