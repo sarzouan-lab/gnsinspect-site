@@ -28,6 +28,7 @@ SLUGS = {
     ("stationnements", "fr"): "inspection-stationnements-loi-122", ("stationnements", "en"): "parking-garage-inspection-bill-122",
     ("services", "fr"): "services", ("services", "en"): "services",
     ("contact", "fr"): "contact", ("contact", "en"): "contact",
+    ("confidentialite", "fr"): "politique-de-confidentialite", ("confidentialite", "en"): "privacy-policy",
     ("merci", "fr"): "merci", ("merci", "en"): "thank-you",
     ("analyse", "fr"): "analyse-energetique-hydro-quebec", ("analyse", "en"): "energy-analysis-hydro-quebec",
     ("fonds", "fr"): "etude-fonds-de-prevoyance-loi-16", ("fonds", "en"): "reserve-fund-study-bill-16",
@@ -226,9 +227,27 @@ def footer(p):
     <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
     <li>{t(lang,'Lun–jeu 8 h–18 h · Ven 8 h–13 h','Mon–Thu 8am–6pm · Fri 8am–1pm')}</li>
   </ul></div>
-  <div class="legal"><span>© {datetime.date.today().year} GNS Inspect. {t(lang,'Tous droits réservés.','All rights reserved.')}</span><span>{t(lang,'Membre de l’Ordre des ingénieurs du Québec','Member of the Ordre des ingénieurs du Québec')}</span></div>
+  <div class="legal"><span>© {datetime.date.today().year} GNS Inspect. {t(lang,'Tous droits réservés.','All rights reserved.')}</span><span><a href="{url(lang,'confidentialite')}">{t(lang,'Politique de confidentialité','Privacy policy')}</a></span><span>{t(lang,'Membre de l’Ordre des ingénieurs du Québec','Member of the Ordre des ingénieurs du Québec')}</span></div>
 </div></footer>
+{consent(lang)}
 </body></html>"""
+
+def consent(lang):
+    """Consent banner + Google Analytics loader. Nothing is output until SITE['ga_id'] is set.
+    Analytics loads only after the visitor accepts (Québec Law 25); the choice is kept in localStorage."""
+    ga = SITE.get("ga_id", "")
+    if not ga or PREVIEW:
+        return ""
+    return f"""<div id="consent" class="consent" hidden role="dialog" aria-label="{t(lang,'Consentement','Consent')}">
+  <p>{t(lang,'Nous aimerions mesurer la fréquentation du site avec Google Analytics. Aucun témoin de mesure n’est déposé sans votre accord.','We would like to measure site traffic with Google Analytics. No measurement cookie is set without your agreement.')} <a href="{url(lang,'confidentialite')}">{t(lang,'Politique de confidentialité','Privacy policy')}</a></p>
+  <div><button type="button" class="btn ghost" data-consent="no">{t(lang,'Refuser','Decline')}</button><button type="button" class="btn" data-consent="yes">{t(lang,'Accepter','Accept')}</button></div>
+</div>
+<script>(function(){{var K="gns-consent",G="{ga}",el=document.getElementById("consent"),v=null;
+try{{v=localStorage.getItem(K)}}catch(e){{}}
+function load(){{var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+G;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config",G,{{anonymize_ip:true}})}}
+if(v==="yes")load();else if(v!=="no")el.hidden=false;
+el.addEventListener("click",function(e){{var c=e.target.getAttribute("data-consent");if(!c)return;try{{localStorage.setItem(K,c)}}catch(x){{}}el.hidden=true;if(c==="yes")load()}})}})();</script>"""
 
 # ---------------------------------------------------------------- schema.org
 def jsonld(p):
