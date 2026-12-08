@@ -127,6 +127,11 @@ def header(p):
   <a class="btn" href="#devis">{t(lang, 'Demander une soumission', 'Request a quote')}</a>
 </div></header>"""
 
+# Acknowledgement email to the visitor: sent by server/accuse-reception.php on the
+# production host, in the background, while the form itself goes to Web3Forms.
+# Not emitted on the GitHub Pages preview (no PHP there).
+ACK_SCRIPT = "" if PREVIEW else """<script>document.currentScript.previousElementSibling.addEventListener('submit',function(){try{navigator.sendBeacon('/accuse-reception.php',new FormData(this))}catch(e){}});</script>"""
+
 def quote_form(p, compact=False):
     lang = p["lang"]
     f = SITE["form"]
@@ -175,10 +180,13 @@ def quote_form(p, compact=False):
       <div><label>{t(lang,'Téléphone','Phone')}</label><input name="telephone" type="tel" required></div>
     </div>
     <label>{t(lang,'Courriel','Email')}</label>
-    <input name="courriel" type="email" required>
+    <input name="email" type="email" required>
+    <label>{t(lang,'Notes ou précisions (facultatif)','Notes or details (optional)')}</label>
+    <textarea name="notes" rows="3" maxlength="2000" placeholder="{t(lang,'Tout ce qui peut nous aider : contexte, échéance, nombre de logements, accès, documents disponibles…','Anything that helps: context, deadline, number of units, access, documents on hand…')}"></textarea>
     <button class="btn" type="submit">{t(lang,'Recevoir ma soumission','Get my quote')}</button>
     <div class="fine">{t(lang,'Réponse par un ingénieur, pas un centre d’appels. Vos données ne sont jamais partagées.','Answered by an engineer, not a call centre. Your data is never shared.')}</div>
   </form>
+  {ACK_SCRIPT}
 </div>"""
 
 def cred(lang):
@@ -580,6 +588,11 @@ def build():
     open(os.path.join(DIST, "robots.txt"), "w").write(
         "User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\nSitemap: {SITE['domain']}/sitemap.xml\n")
     open(os.path.join(DIST, ".nojekyll"), "w").write("")
+    # visitor acknowledgement email (PHP, runs on the Doteasy host only)
+    if not PREVIEW:
+        php = open(os.path.join(ROOT, "server", "accuse-reception.php"), encoding="utf-8").read()
+        open(os.path.join(DIST, "accuse-reception.php"), "w", encoding="utf-8").write(
+            php.replace("{{EMAIL}}", SITE["email"]).replace("{{PHONE}}", SITE["phone"]))
     # legacy WordPress URLs -> new pages (Netlify/Cloudflare _redirects format)
     open(os.path.join(DIST, "_redirects"), "w").write(
         "/our-services/* /services/ 301\n/our-services /services/ 301\n/contact-us/ /contact/ 301\n"

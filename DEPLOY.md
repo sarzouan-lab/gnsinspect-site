@@ -71,6 +71,15 @@ Free, global CDN, automatic HTTPS, redeploys on every push to `main`.
 
 ---
 
+## Acknowledgement email to the visitor
+
+`server/accuse-reception.php` is copied to the site root at build time. When a visitor
+submits the quote form, the page calls it in the background and it emails a fixed
+FR/EN acknowledgement (reply within 24 business hours; call if urgent) from
+`info@gnsinspect.ca`. The request itself still goes through Web3Forms, so a failure
+of this script never loses a lead. It needs PHP on the host (Doteasy has it) and does
+nothing on the GitHub Pages preview. Edit the wording in that file.
+
 ## Preview on GitHub Pages
 
 Every push to `main` rebuilds a preview copy on the `gh-pages` branch, served at
