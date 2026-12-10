@@ -35,21 +35,19 @@ function allow($name, $max) {
 }
 if (!allow(md5($_SERVER['REMOTE_ADDR'] ?? ''), PER_IP_PER_HOUR) || !allow('all', TOTAL_PER_HOUR)) exit;
 
-if (($_POST['langue'] ?? 'fr') === 'en') {
-    $subject = 'We received your request - GNS Inspect';
-    $body = "Hello,\n\n"
-          . "Thank you for contacting GNS Inspect. We have received your request and an engineer will get back to you within 24 business hours.\n\n"
-          . "If your situation is urgent (dangerous condition, falling material, notice from the City or the RBQ), please call us directly at " . PHONE . ".\n\n"
-          . "To speed things up, you can reply to this email with any document you have on hand: drawings, previous reports, energy bills or photos.\n\n"
-          . "The GNS Inspect team\n" . PHONE . "\nhttps://gnsinspect.ca/en/\n";
-} else {
-    $subject = 'Nous avons bien reçu votre demande - GNS Inspect';
-    $body = "Bonjour,\n\n"
-          . "Merci d’avoir communiqué avec GNS Inspect. Nous avons bien reçu votre demande et un ingénieur vous répondra dans les 24 heures ouvrables.\n\n"
-          . "Si votre situation est urgente (condition dangereuse, chute de matériaux, avis de la Ville ou de la RBQ), appelez-nous directement au " . PHONE . ".\n\n"
-          . "Pour accélérer le traitement, vous pouvez répondre à ce courriel en joignant les documents que vous avez sous la main : plans, rapports antérieurs, factures d’énergie ou photos.\n\n"
-          . "L’équipe GNS Inspect\n" . PHONE . "\nhttps://gnsinspect.ca/\n";
-}
+// Always bilingual: French first, English below, whatever page the visitor used.
+$subject = 'Nous avons bien reçu votre demande / We received your request - GNS Inspect';
+$body = "Bonjour,\n\n"
+      . "Merci d’avoir communiqué avec GNS Inspect. Nous avons bien reçu votre demande et un ingénieur vous répondra dans les 24 heures ouvrables.\n\n"
+      . "Si votre situation est urgente (condition dangereuse, chute de matériaux, avis de la Ville ou de la RBQ), appelez-nous directement au " . PHONE . ".\n\n"
+      . "Pour accélérer le traitement, vous pouvez répondre à ce courriel en joignant les documents que vous avez sous la main : plans, rapports antérieurs, factures d’énergie ou photos.\n\n"
+      . "L’équipe GNS Inspect\n" . PHONE . "\nhttps://gnsinspect.ca/\n"
+      . "\n------------------------------------------------------------\n\n"
+      . "Hello,\n\n"
+      . "Thank you for contacting GNS Inspect. We have received your request and an engineer will get back to you within 24 business hours.\n\n"
+      . "If your situation is urgent (dangerous condition, falling material, notice from the City or the RBQ), please call us directly at " . PHONE . ".\n\n"
+      . "To speed things up, you can reply to this email with any document you have on hand: drawings, previous reports, energy bills or photos.\n\n"
+      . "The GNS Inspect team\n" . PHONE . "\nhttps://gnsinspect.ca/en/\n";
 
 $headers = 'From: GNS Inspect <' . FROM_EMAIL . ">\r\n"
          . 'Reply-To: ' . FROM_EMAIL . "\r\n"
