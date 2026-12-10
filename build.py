@@ -176,6 +176,8 @@ def quote_form(p, compact=False):
     </div>
     <label>{t(lang,'Courriel','Email')}</label>
     <input name="courriel" type="email" required>
+    <label>{t(lang,'Notes ou précisions (facultatif)','Notes or details (optional)')}</label>
+    <textarea name="notes" rows="3" maxlength="1500" placeholder="{t(lang,'Échéance, contraintes d’accès, rapports antérieurs, questions…','Deadline, access constraints, previous reports, questions…')}"></textarea>
     <label>{t(lang,'Comment avez-vous entendu parler de nous? (facultatif)','How did you hear about us? (optional)')}</label>
     <div class="src">
       <label><input type="radio" name="provenance" value="google"> {t(lang,'Recherche Google','Google search')}</label>
