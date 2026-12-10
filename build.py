@@ -176,6 +176,17 @@ def quote_form(p, compact=False):
     </div>
     <label>{t(lang,'Courriel','Email')}</label>
     <input name="courriel" type="email" required>
+    <label>{t(lang,'Comment avez-vous entendu parler de nous? (facultatif)','How did you hear about us? (optional)')}</label>
+    <div class="src">
+      <label><input type="radio" name="provenance" value="google"> {t(lang,'Recherche Google','Google search')}</label>
+      <label><input type="radio" name="provenance" value="recommandation"> {t(lang,'Recommandation','Referral')}</label>
+      <label><input type="radio" name="provenance" value="linkedin"> LinkedIn</label>
+      <label><input type="radio" name="provenance" value="courriel-gns"> {t(lang,'Courriel de GNS Inspect','Email from GNS Inspect')}</label>
+      <label><input type="radio" name="provenance" value="hydro-quebec"> {t(lang,'Hydro-Québec','Hydro-Québec')}</label>
+      <label><input type="radio" name="provenance" value="client-existant"> {t(lang,'Déjà client','Existing client')}</label>
+      <label><input type="radio" name="provenance" value="autre"> {t(lang,'Autre','Other')}</label>
+    </div>
+    <input name="provenance_precision" placeholder="{t(lang,'Précisions, p. ex. nom de la personne ou de l’organisme (facultatif)','Details, e.g. name of the person or organization (optional)')}" maxlength="120">
     <button class="btn" type="submit">{t(lang,'Recevoir ma soumission','Get my quote')}</button>
     <div class="fine">{t(lang,'Réponse par un ingénieur, pas un centre d’appels. Vos données ne sont jamais partagées.','Answered by an engineer, not a call centre. Your data is never shared.')}</div>
   </form>
