@@ -281,8 +281,8 @@ def testimonials(lang):
     items = [x for x in (SITE.get("testimonials") or []) if x.get("approved")]
     if not items:
         return ""
-    cards = "".join(f"""<div class="service"><p>« {x['quote_fr'] if lang == 'fr' else x['quote_en']} »</p><p style="margin-top:auto"><b>{x['name']}</b><br><span style="color:var(--grey)">{x['role_fr'] if lang == 'fr' else x['role_en']}</span></p></div>""" for x in items)
-    return f"""<section><div class="wrap"><span class="eyebrow">{t(lang,'Témoignages','Testimonials')}</span><h2>{t(lang,'Ce que nos clients en disent','What our clients say')}</h2><div class="grid-3" style="margin-top:24px">{cards}</div></div></section>"""
+    cards = "".join(f"""<div class="service"><p>{'« ' + x['quote_fr'] + ' »' if lang == 'fr' else '“' + x['quote_en'] + '”'}</p><p style="margin-top:auto"><b>{x['name']}</b><br><span style="color:var(--grey)">{x['role_fr'] if lang == 'fr' else x['role_en']}</span></p></div>""" for x in items)
+    return f"""<section><div class="wrap"><span class="eyebrow">{t(lang,'Témoignages','Testimonials')}</span><h2>{t(lang,'Ce que nos clients en disent','What our clients say')}</h2><div class="{'grid-2' if len(items) == 2 else 'grid-3'}" style="margin-top:24px">{cards}</div></div></section>"""
 
 # Homepage hero slides after the Loi 122 one: (page key, eyebrow, heading, text, button) in FR and EN.
 HERO_SLIDES = [
