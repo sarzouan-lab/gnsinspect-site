@@ -181,3 +181,17 @@ nav.main { gap: 18px; }
 /* Hero photo with a dark veil so the white text stays readable */
 .has-photo { background: linear-gradient(90deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,.80) 55%, rgba(17,17,17,.55) 100%), var(--photo) center / cover no-repeat; }
 .hero.has-photo::after { display: none; }
+
+/* Professional tools */
+.tools .tool img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 14px; display: block; }
+.tool-ref { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow-dark); margin-bottom: 6px; }
+.tool-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; flex-wrap: wrap; }
+.tool-actions .btn { margin-top: 0; }
+.price { font-size: 1.5rem; font-weight: 900; }
+.tool.bundle { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tool.bundle p { color: #ddd; }
+.tool.bundle .tool-ref { color: var(--yellow); }
+.tool-note { color: var(--grey); font-size: .9rem; margin-top: 18px; }
+.tool-shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.tool-format { color: #ddd; font-weight: 600; }
+.topbar a.pro { color: var(--yellow); font-weight: 700; }

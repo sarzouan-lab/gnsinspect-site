@@ -106,3 +106,16 @@ Local equivalent: `PREVIEW_URL=https://sarzouan-lab.github.io/gnsinspect-site py
 - [ ] Google Business Profile claimed and pointing at https://gnsinspect.ca
 - [ ] GA4 tag added to `head()` in `build.py` (optional)
 - [ ] Old WordPress folder renamed, not deleted, for 30 days
+
+## Tools for professionals (paid calculators)
+
+The section at `/outils-ingenieurs/` and `/en/engineering-tools/` lists the Excel
+calculators. Products, prices and wording are in `content.py` → `TOOLS` and
+`TOOLS_BUNDLE`.
+
+- The paid `.xlsx` files are **not** in this repository (it is public). They are
+  delivered by the checkout service.
+- For each product, paste its checkout link (Payhip product page or Stripe Payment
+  Link, set up to deliver the file) into `"buy_url"`. While `buy_url` is empty the
+  button reads "Commander / Order" and opens an email to info@gnsinspect.ca.
+- Product images live in `assets/img/tools/`.

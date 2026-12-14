@@ -9,7 +9,7 @@ All page content lives in content.py (FR + EN). This file owns the layout,
 the quote form, schema.org JSON-LD, sitemap and robots. No dependencies.
 """
 import json, os, shutil, sys, datetime, urllib.parse
-from content import SITE, PAGES, CATEGORIES
+from content import SITE, PAGES, CATEGORIES, TOOLS, TOOLS_BUNDLE, TOOLS_HUB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -104,7 +104,7 @@ def topbar(p):
     return f"""
 <div class="topbar"><div class="wrap">
   <div>{t(lang, 'Montréal · Laval · Rive-Sud · Rive-Nord', 'Montréal · Laval · South Shore · North Shore')} &nbsp;|&nbsp; <a href="tel:{SITE['phone_tel']}">{SITE['phone']}</a> &nbsp;|&nbsp; <a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
-  <a class="lang" href="{url(alt_lang, p['key'])}" hreflang="{alt_lang}">{'EN' if lang=='fr' else 'FR'}</a>
+  <div><a class="pro" href="{url(lang, 'outils')}">{t(lang, 'Outils pour professionnels', 'Tools for professionals')}</a> &nbsp;|&nbsp; <a class="lang" href="{url(alt_lang, p['key'])}" hreflang="{alt_lang}">{'EN' if lang=='fr' else 'FR'}</a></div>
 </div></div>"""
 
 def header(p):
@@ -237,6 +237,7 @@ def footer(p):
   </ul></div>
   <div><h4>{t(lang,'Entreprise','Company')}</h4><ul>
     <li><a href="{url(lang,'contact')}">{t(lang,'Nous joindre','Contact')}</a></li>
+    <li><a href="{url(lang,'outils')}">{t(lang,'Outils pour professionnels','Tools for professionals')}</a></li>
     <li><a href="{url('en' if lang=='fr' else 'fr', p['key'])}">{t(lang,'English','Français')}</a></li>
   </ul></div>
   <div><h4>{t(lang,'Coordonnées','Get in touch')}</h4><ul>
@@ -271,6 +272,12 @@ def jsonld(p):
         graph.append({"@type": "Service", "name": p["service_name"], "serviceType": p["service_name"],
                       "provider": {"@id": SITE["domain"] + "/#org"}, "areaServed": "Greater Montréal",
                       "url": abs_url(lang, p["key"]), "description": p["meta"]})
+    if p.get("tool"):
+        tl = p["tool"]
+        graph.append({"@type": "Product", "name": tl[lang]["name"], "description": tl[lang]["lead"], "category": "Engineering software",
+                      "image": SITE["domain"] + f"/assets/img/tools/{tl['img']}.jpg", "brand": {"@id": SITE["domain"] + "/#org"},
+                      "offers": {"@type": "Offer", "price": str(tl["price"]), "priceCurrency": "CAD", "availability": "https://schema.org/InStock",
+                                 "url": abs_url(lang, p["key"])}})
     if p.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
@@ -548,7 +555,82 @@ def render_thanks(p):
 <div class="cta"><a class="btn" href="{url(lang,'index')}">{t(lang,'Retour à l’accueil','Back to home')}</a><a class="phone" href="tel:{SITE['phone_tel']}">{SITE['phone']}</a></div></div></section>
 <section><div class="wrap prose" style="max-width:720px">{c['body']}</div></section>"""
 
-RENDER = {"thanks": render_thanks, "home": render_home, "service": render_service, "simple": render_simple, "hub": render_hub, "category": render_category}
+# ---------------------------------------------------------------- professional tools
+def money(lang, n):
+    return f"{n}\u00a0$" if lang == "fr" else f"${n}"
+
+def buy_button(lang, name, price, buy_url, cls="btn"):
+    if buy_url:
+        return f'<a class="{cls}" href="{buy_url}" rel="noopener">{t(lang, "Acheter", "Buy")} · {money(lang, price)}</a>'
+    subject = urllib.parse.quote(t(lang, "Commande : ", "Order: ") + name)
+    return f'<a class="{cls}" href="mailto:{SITE["email"]}?subject={subject}">{t(lang, "Commander", "Order")} · {money(lang, price)}</a>'
+
+def tool_cards(lang, skip=None):
+    return "".join(f"""
+    <div class="service tool">
+      <a href="{url(lang, tl['key'])}"><img src="{PREFIX}/assets/img/tools/{tl['img']}.jpg" alt="{tl[lang]['name']}" width="600" height="450" loading="lazy"></a>
+      <span class="tool-ref">{tl[lang]['ref']}</span>
+      <h3>{tl[lang]['name']}</h3><p>{tl[lang]['card']}</p>
+      <div class="tool-actions"><span class="price">{money(lang, tl['price'])}</span><a class="btn ghost" href="{url(lang, tl['key'])}">{t(lang,'Détails','Details')}</a></div>
+    </div>""" for tl in TOOLS if tl["key"] != skip)
+
+def render_tools(p):
+    lang, c = p["lang"], p["content"]
+    total = sum(tl["price"] for tl in TOOLS)
+    how = "".join(f"<li>{x}</li>" for x in c["how"])
+    return f"""
+<section class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="{url(lang,'index')}">{t(lang,'Accueil','Home')}</a> › {c['crumb']}</div>
+  <span class="eyebrow" style="color:var(--yellow)">{t(lang,'Ingénieurs · technologues · architectes','Engineers · technologists · architects')}</span>
+  <h1>{c['h1']}</h1><p class="lead">{c['lead']}</p>
+</div></section>
+<section><div class="wrap">
+  <div class="grid-3 tools">{tool_cards(lang)}
+    <div class="service tool bundle">
+      <span class="tool-ref">{t(lang,'Ensemble','Bundle')}</span>
+      <h3>{t(lang,'Les 5 outils','All 5 tools')}</h3>
+      <p>{t(lang,f'Tous les calculateurs ci-dessus pour {money(lang, TOOLS_BUNDLE["price"])} au lieu de {money(lang, total)}.',f'Every calculator above for {money(lang, TOOLS_BUNDLE["price"])} instead of {money(lang, total)}.')}</p>
+      <div class="tool-actions">{buy_button(lang, t(lang,'Ensemble des 5 outils','Bundle of 5 tools'), TOOLS_BUNDLE['price'], TOOLS_BUNDLE['buy_url'])}</div>
+    </div>
+  </div>
+  <p class="tool-note">{t(lang,'Prix en dollars canadiens, taxes en sus.','Prices in Canadian dollars, plus applicable taxes.')}</p>
+</div></section>
+<section class="soft"><div class="wrap two-col"><div class="prose">
+  <h2>{t(lang,'Comment ça fonctionne','How it works')}</h2><ul class="checks">{how}</ul>
+  <div class="callout">{c['disclaimer']}</div>
+</div><div class="prose">
+  <h2>{t(lang,'Besoin d’un ingénieur pour votre projet?','Need an engineer on your project?')}</h2>
+  <p>{t(lang,'Nos ingénieurs font aussi la conception, la vérification et les inspections exigées par la Loi 122.','Our engineers also handle design, design checks and the inspections required by Bill 122.')}</p>
+  <a class="btn ghost" href="{url(lang,'services')}">{t(lang,'Voir nos services','See our services')}</a>
+</div></div></section>"""
+
+def render_tool(p):
+    lang, c, tl = p["lang"], p["content"], p["tool"]
+    feats = "".join(f"<li>{x}</li>" for x in c["features"])
+    return f"""
+<section class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="{url(lang,'index')}">{t(lang,'Accueil','Home')}</a> › <a href="{url(lang,'outils')}">{TOOLS_HUB[lang]['crumb']}</a> › {c['name']}</div>
+  <span class="eyebrow" style="color:var(--yellow)">{c['ref']}</span>
+  <h1>{c['name']}</h1><p class="lead">{c['lead']}</p>
+  <div class="cta">{buy_button(lang, c['name'], tl['price'], tl['buy_url'])}<span class="tool-format">{t(lang,'Excel (.xlsx) · bilingue FR / EN','Excel (.xlsx) · bilingual EN / FR')}</span></div>
+</div></section>
+<section><div class="wrap two-col">
+  <div class="prose">
+    <h2>{t(lang,'Ce que l’outil calcule','What it calculates')}</h2><ul class="checks">{feats}</ul>
+    <h2>{t(lang,'Limites','Limits')}</h2><p>{c['limits']}</p>
+    <div class="callout">{TOOLS_HUB[lang]['disclaimer']}</div>
+    <h2>{t(lang,'Inclus','Included')}</h2><ul class="checks">{''.join(f'<li>{x}</li>' for x in TOOLS_HUB[lang]['how'])}</ul>
+  </div>
+  <aside class="sticky"><img class="tool-shot" src="{PREFIX}/assets/img/tools/{tl['img']}.jpg" alt="{c['name']}" width="600" height="450">
+    <div class="tool-actions" style="margin-top:16px">{buy_button(lang, c['name'], tl['price'], tl['buy_url'])}</div>
+    <p class="tool-note">{t(lang,'Prix en dollars canadiens, taxes en sus.','Prices in Canadian dollars, plus applicable taxes.')}</p></aside>
+</div></section>
+<section class="soft"><div class="wrap">
+  <span class="eyebrow">{t(lang,'Autres outils','Other tools')}</span>
+  <div class="grid-2 tools" style="margin-top:20px">{tool_cards(lang, skip=p['key'])}</div>
+</div></section>"""
+
+RENDER = {"tools": render_tools, "tool": render_tool, "thanks": render_thanks, "home": render_home, "service": render_service, "simple": render_simple, "hub": render_hub, "category": render_category}
 
 # ---------------------------------------------------------------- build
 # Hero photos: drop <name>.jpg (or .webp) into assets/img/photos/ and rebuild.
