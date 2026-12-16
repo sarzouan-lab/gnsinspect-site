@@ -1078,3 +1078,101 @@ for _c in CATEGORIES:
         PAGES.append({"key": _c["key"], "lang": _l, "type": "category",
                       "title": SEO_TITLES[_c["key"]][_l] + " | GNS Inspect",
                       "meta": _c[_l]["meta"], "service_name": _c[_l]["title"], "content": _c[_l], "slug": _c["slug"][_l]})
+
+# ------------------------------------------------------------------ PROFESSIONAL TOOLS
+# Engineering calculators sold to professionals. Prices in CAD.
+# "buy_url": paste the checkout link for each product (e.g. a Payhip or Stripe Payment Link
+# that delivers the .xlsx file). While it is empty, the button opens an email order instead.
+# The paid .xlsx files are NOT stored in this public repository.
+TOOLS = [
+    {"key": "outil-poutre", "calc": "beam", "price": 15, "buy_url": "", "img": "01-beam",
+     "slug": {"fr": "calculateur-poutre-portee-simple", "en": "simple-span-beam-calculator"},
+     "fr": {"name": "Calculateur de poutre à portée simple", "ref": "CNB 2020 · combinaisons 1,4D et 1,25D + 1,5L",
+            "card": "Réactions, moment et effort tranchant pondérés, flèches sous surcharge et totale, diagrammes.",
+            "lead": "Une poutre simplement appuyée sous charge répartie et charge ponctuelle : efforts pondérés déterminants, flèches et vérification L/360, L/240 en quelques secondes.",
+            "features": ["Charges permanentes et surcharges, répartie et ponctuelle", "Moment Mf et effort tranchant Vf déterminants, calcul exact", "Flèches sous surcharge et totale comparées à vos limites", "Taux d’utilisation si vous saisissez Mr et Vr", "Diagrammes du moment et de la flèche"],
+            "limits": "Portée simple seulement. La résistance de la membrure, le déversement, l’appui et les vibrations ne sont pas calculés."},
+     "en": {"name": "Simple-Span Beam Calculator", "ref": "NBCC 2020 · 1.4D and 1.25D + 1.5L combinations",
+            "card": "Factored reactions, moment and shear, live and total deflection, diagrams.",
+            "lead": "A simply supported beam under a uniform and a point load: governing factored forces, deflections and the L/360, L/240 check in seconds.",
+            "features": ["Dead and live loads, uniform and point", "Exact governing Mf and Vf", "Live and total deflection against your limits", "Utilization ratios when you enter Mr and Vr", "Moment and deflection diagrams"],
+            "limits": "Simple span only. Member resistance, lateral-torsional buckling, bearing and vibration are not computed."}},
+    {"key": "outil-neige", "calc": "snow", "price": 25, "buy_url": "", "img": "02-snow",
+     "slug": {"fr": "calculateur-charge-neige-toit-cnb-2020", "en": "roof-snow-load-calculator-nbcc-2020"},
+     "fr": {"name": "Calculateur de charge de neige sur toit", "ref": "CNB 2020, article 4.1.6.2",
+            "card": "S = Is[Ss(Cb·Cw·Cs·Ca) + Sr] avec Cb pour grands toits et coefficient de pente, aux ÉLU et ÉLS.",
+            "lead": "La charge de neige spécifiée équilibrée selon le CNB 2020, y compris la formule de Cb des grands toits et les deux courbes de coefficient de pente.",
+            "features": ["Formule de Cb pour grands toits intégrée", "Coefficient de pente pour toits glissants et autres", "S aux ÉLU et ÉLS et charge pondérée 1,5S", "Catégories de risque par liste déroulante", "Vous saisissez Ss et Sr de votre municipalité (tableau C-2)"],
+            "limits": "Charge équilibrée seulement. Congères, glissement, noues et charges déséquilibrées sont à vérifier séparément."},
+     "en": {"name": "Roof Snow Load Calculator", "ref": "NBCC 2020, Article 4.1.6.2",
+            "card": "S = Is[Ss(Cb·Cw·Cs·Ca) + Sr] with large-roof Cb and slope factor, at ULS and SLS.",
+            "lead": "The specified balanced roof snow load to NBCC 2020, including the large-roof Cb formula and both slope-factor curves.",
+            "features": ["Large-roof Cb formula built in", "Slope factor for slippery and other roofs", "S at ULS and SLS and factored 1.5S", "Importance categories by drop-down", "You enter Ss and Sr for your municipality (Table C-2)"],
+            "limits": "Balanced load only. Drifts, sliding, valleys and unbalanced loads must be checked separately."}},
+    {"key": "outil-vent", "calc": "wind", "price": 29, "buy_url": "", "img": "03-wind",
+     "slug": {"fr": "calculateur-vent-revetement-cnb-2020", "en": "wind-cladding-calculator-nbcc-2020"},
+     "fr": {"name": "Calculateur de vent sur revêtements", "ref": "CNB 2020, articles 4.1.7.3 à 4.1.7.7",
+            "card": "Pressions nettes vers l’intérieur et l’extérieur sur revêtements et éléments secondaires, ÉLU et ÉLS.",
+            "lead": "Pressions de vent nettes sur un élément de revêtement, une fixation ou un élément secondaire, avec la pression intérieure du tableau 4.1.7.7.",
+            "features": ["Pressions nettes vers l’intérieur et succion", "Catégories de pression intérieure 1, 2 et 3", "Terrain dégagé ou accidenté", "Valeurs spécifiées, pondérées 1,4W et ÉLS", "Vous saisissez q50 et les CgCp de la figure 4.1.7.6"],
+            "limits": "Méthode statique. Les bâtiments visés par la méthode dynamique ou des essais en soufflerie ne sont pas couverts."},
+     "en": {"name": "Wind on Cladding Calculator", "ref": "NBCC 2020, Articles 4.1.7.3 to 4.1.7.7",
+            "card": "Net inward and outward pressures on cladding and secondary members, ULS and SLS.",
+            "lead": "Net wind pressures on a cladding element, fastener or secondary member, with the internal pressure of Table 4.1.7.7.",
+            "features": ["Net inward pressure and suction", "Internal pressure categories 1, 2 and 3", "Open or rough terrain", "Specified, factored 1.4W and SLS values", "You enter q50 and the CgCp from Figure 4.1.7.6"],
+            "limits": "Static procedure. Buildings that need the dynamic procedure or wind-tunnel testing are not covered."}},
+    {"key": "outil-armature", "calc": "rebar", "price": 19, "buy_url": "", "img": "04-rebar",
+     "slug": {"fr": "calculateur-longueur-ancrage-chevauchement-csa-a23-3", "en": "rebar-development-lap-splice-calculator-csa-a23-3"},
+     "fr": {"name": "Ancrage et chevauchement des armatures", "ref": "CSA A23.3-19, article 12",
+            "card": "Longueur de développement, chevauchements classes A et B, compression et crochets, barres 10M à 55M.",
+            "lead": "Longueurs de développement et de chevauchement des barres CSA G30.18 selon la méthode simplifiée de la norme CSA A23.3.",
+            "features": ["Longueur de développement en traction (12.2.3)", "Chevauchements de classes A et B", "Barres comprimées et crochets normalisés", "Coefficients k1 à k4 à partir de questions simples", "Barres 10M à 55M"],
+            "limits": "Méthode simplifiée seulement. Paquets de barres et exigences parasismiques non traités."},
+     "en": {"name": "Rebar Development and Lap Splice Calculator", "ref": "CSA A23.3-19, Clause 12",
+            "card": "Development length, Class A and B laps, compression and hooks, 10M to 55M bars.",
+            "lead": "Development and lap splice lengths for CSA G30.18 bars by the simplified method of CSA A23.3.",
+            "features": ["Tension development length (12.2.3)", "Class A and B lap splices", "Compression bars and standard hooks", "k1 to k4 factors from simple questions", "10M to 55M bars"],
+            "limits": "Simplified method only. Bundled bars and seismic detailing are not covered."}},
+    {"key": "outil-rsi", "calc": "rsi", "price": 19, "buy_url": "", "img": "05-rsi",
+     "slug": {"fr": "calculateur-rsi-effective-mur", "en": "wall-effective-rsi-calculator"},
+     "fr": {"name": "Calculateur de RSI effective d’un mur", "ref": "Chemins parallèles et plans isothermes",
+            "card": "RSI effective, R impérial et coefficient U d’un mur à ossature de bois, avec vérification de l’exigence.",
+            "lead": "La résistance thermique effective d’un mur opaque à ossature de bois, avec la perte due aux ponts thermiques et la vérification par rapport à votre exigence.",
+            "features": ["Méthodes des chemins parallèles et des plans isothermes", "RSI, R impérial et coefficient U", "Perte due à l’ossature", "Vérification conforme / insuffisant", "Liste de 8 couches modifiable"],
+            "limits": "Ossature de bois seulement. Ponts thermiques linéaires et ponctuels non inclus."},
+     "en": {"name": "Wall Effective RSI Calculator", "ref": "Parallel-path and isothermal-planes methods",
+            "card": "Effective RSI, imperial R and U-value of a wood-frame wall, with a check against your target.",
+            "lead": "The effective thermal resistance of an opaque wood-frame wall, with the loss from thermal bridging and a check against your requirement.",
+            "features": ["Parallel-path and isothermal-planes methods", "RSI, imperial R and U-value", "Loss from framing", "Meets / below check", "Editable list of 8 layers"],
+            "limits": "Wood framing only. Linear and point thermal bridges are not included."}},
+]
+TOOLS_BUNDLE = {"price": 79, "buy_url": ""}
+# Online calculators: inputs are free, results and the detailed calculation are shown
+# after a card payment through Stripe (server/calc/, see DEPLOY.md). Price per result, CAD.
+CALC_PRICE = 9
+
+TOOLS_HUB = {
+    "slug": {"fr": "outils-ingenieurs", "en": "engineering-tools"},
+    "fr": {"title": "Outils de calcul pour ingénieurs (CNB 2020, CSA) | GNS Inspect",
+           "meta": "Calculateurs Excel bilingues pour professionnels : poutre, neige, vent sur revêtements, ancrage des armatures, RSI effective. CNB 2020 et CSA A23.3.",
+           "crumb": "Pour les professionnels", "h1": "Outils de calcul pour professionnels",
+           "lead": "Les classeurs Excel que nos ingénieurs utilisent au quotidien, offerts aux ingénieurs, technologues et architectes. Bilingues, basés sur le CNB 2020 et les normes CSA, avec chaque formule visible.",
+           "how": ["Paiement sécurisé, téléchargement immédiat du fichier .xlsx", "Fonctionne dans Excel 2016 ou plus récent et Microsoft 365", "Licence pour un acheteur, usage professionnel interne", "Une question sur un outil? info@gnsinspect.ca"],
+           "disclaimer": "Ces outils sont des aides au calcul destinés aux professionnels qualifiés. Ils ne remplacent ni le jugement d’un ingénieur, ni le texte intégral du code ou de la norme, ni une analyse propre au projet. Aucun tableau de code n’est reproduit : vous saisissez les données de votre site."},
+    "en": {"title": "Engineering Calculators for Professionals (NBCC 2020, CSA) | GNS Inspect",
+           "meta": "Bilingual Excel calculators for professionals: beam, roof snow, wind on cladding, rebar development, effective RSI. NBCC 2020 and CSA A23.3.",
+           "crumb": "For professionals", "h1": "Calculation tools for professionals",
+           "lead": "The Excel workbooks our engineers use every day, offered to engineers, technologists and architects. Bilingual, based on NBCC 2020 and CSA standards, with every formula visible.",
+           "how": ["Secure payment, instant download of the .xlsx file", "Works in Excel 2016 or later and Microsoft 365", "Licence for one purchaser, internal professional use", "A question about a tool? info@gnsinspect.ca"],
+           "disclaimer": "These tools are calculation aids for qualified professionals. They do not replace an engineer’s judgment, the full text of the code or standard, or project-specific analysis. No code tables are reproduced: you enter your own site data."},
+}
+
+PAGES.append({"key": "outils", "lang": "fr", "type": "tools", "title": TOOLS_HUB["fr"]["title"], "meta": TOOLS_HUB["fr"]["meta"],
+              "content": TOOLS_HUB["fr"], "slug": TOOLS_HUB["slug"]["fr"]})
+PAGES.append({"key": "outils", "lang": "en", "type": "tools", "title": TOOLS_HUB["en"]["title"], "meta": TOOLS_HUB["en"]["meta"],
+              "content": TOOLS_HUB["en"], "slug": TOOLS_HUB["slug"]["en"]})
+for _t in TOOLS:
+    for _l in ("fr", "en"):
+        PAGES.append({"key": _t["key"], "lang": _l, "type": "tool",
+                      "title": f"{_t[_l]['name']} (Excel) | GNS Inspect",
+                      "meta": f"{_t[_l]['lead'][:150]}", "content": _t[_l], "tool": _t, "slug": _t["slug"][_l]})

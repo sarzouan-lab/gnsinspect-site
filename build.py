@@ -9,7 +9,7 @@ All page content lives in content.py (FR + EN). This file owns the layout,
 the quote form, schema.org JSON-LD, sitemap and robots. No dependencies.
 """
 import json, os, shutil, sys, datetime, urllib.parse
-from content import SITE, PAGES, CATEGORIES
+from content import SITE, PAGES, CATEGORIES, TOOLS, TOOLS_BUNDLE, TOOLS_HUB, CALC_PRICE
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -104,7 +104,7 @@ def topbar(p):
     return f"""
 <div class="topbar"><div class="wrap">
   <div>{t(lang, 'Montréal · Laval · Rive-Sud · Rive-Nord', 'Montréal · Laval · South Shore · North Shore')} &nbsp;|&nbsp; <a href="tel:{SITE['phone_tel']}">{SITE['phone']}</a> &nbsp;|&nbsp; <a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
-  <a class="lang" href="{url(alt_lang, p['key'])}" hreflang="{alt_lang}">{'EN' if lang=='fr' else 'FR'}</a>
+  <div><a class="pro" href="{url(lang, 'outils')}">{t(lang, 'Outils pour professionnels', 'Tools for professionals')}</a> &nbsp;|&nbsp; <a class="lang" href="{url(alt_lang, p['key'])}" hreflang="{alt_lang}">{'EN' if lang=='fr' else 'FR'}</a></div>
 </div></div>"""
 
 def header(p):
@@ -237,6 +237,7 @@ def footer(p):
   </ul></div>
   <div><h4>{t(lang,'Entreprise','Company')}</h4><ul>
     <li><a href="{url(lang,'contact')}">{t(lang,'Nous joindre','Contact')}</a></li>
+    <li><a href="{url(lang,'outils')}">{t(lang,'Outils pour professionnels','Tools for professionals')}</a></li>
     <li><a href="{url('en' if lang=='fr' else 'fr', p['key'])}">{t(lang,'English','Français')}</a></li>
   </ul></div>
   <div><h4>{t(lang,'Coordonnées','Get in touch')}</h4><ul>
@@ -271,6 +272,12 @@ def jsonld(p):
         graph.append({"@type": "Service", "name": p["service_name"], "serviceType": p["service_name"],
                       "provider": {"@id": SITE["domain"] + "/#org"}, "areaServed": "Greater Montréal",
                       "url": abs_url(lang, p["key"]), "description": p["meta"]})
+    if p.get("tool"):
+        tl = p["tool"]
+        graph.append({"@type": "Product", "name": tl[lang]["name"], "description": tl[lang]["lead"], "category": "Engineering software",
+                      "image": SITE["domain"] + f"/assets/img/tools/{tl['img']}.jpg", "brand": {"@id": SITE["domain"] + "/#org"},
+                      "offers": {"@type": "Offer", "price": str(tl["price"]), "priceCurrency": "CAD", "availability": "https://schema.org/InStock",
+                                 "url": abs_url(lang, p["key"])}})
     if p.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
@@ -548,7 +555,116 @@ def render_thanks(p):
 <div class="cta"><a class="btn" href="{url(lang,'index')}">{t(lang,'Retour à l’accueil','Back to home')}</a><a class="phone" href="tel:{SITE['phone_tel']}">{SITE['phone']}</a></div></div></section>
 <section><div class="wrap prose" style="max-width:720px">{c['body']}</div></section>"""
 
-RENDER = {"thanks": render_thanks, "home": render_home, "service": render_service, "simple": render_simple, "hub": render_hub, "category": render_category}
+# ---------------------------------------------------------------- professional tools
+def money(lang, n):
+    return f"{n}\u00a0$" if lang == "fr" else f"${n}"
+
+def buy_button(lang, name, price, buy_url, cls="btn"):
+    if buy_url:
+        return f'<a class="{cls}" href="{buy_url}" rel="noopener">{t(lang, "Acheter", "Buy")} · {money(lang, price)}</a>'
+    subject = urllib.parse.quote(t(lang, "Commande : ", "Order: ") + name)
+    return f'<a class="{cls}" href="mailto:{SITE["email"]}?subject={subject}">{t(lang, "Commander", "Order")} · {money(lang, price)}</a>'
+
+def tool_cards(lang, skip=None):
+    return "".join(f"""
+    <div class="service tool">
+      <a href="{url(lang, tl['key'])}"><img src="{PREFIX}/assets/img/tools/{tl['img']}.jpg" alt="{tl[lang]['name']}" width="600" height="450" loading="lazy"></a>
+      <span class="tool-ref">{tl[lang]['ref']}</span>
+      <h3>{tl[lang]['name']}</h3><p>{tl[lang]['card']}</p>
+      <div class="tool-actions"><span class="price">{money(lang, tl['price'])}</span><a class="btn ghost" href="{url(lang, tl['key'])}">{t(lang,'Détails','Details')}</a></div>
+    </div>""" for tl in TOOLS if tl["key"] != skip)
+
+def render_tools(p):
+    lang, c = p["lang"], p["content"]
+    total = sum(tl["price"] for tl in TOOLS)
+    how = "".join(f"<li>{x}</li>" for x in c["how"])
+    return f"""
+<section class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="{url(lang,'index')}">{t(lang,'Accueil','Home')}</a> › {c['crumb']}</div>
+  <span class="eyebrow" style="color:var(--yellow)">{t(lang,'Ingénieurs · technologues · architectes','Engineers · technologists · architects')}</span>
+  <h1>{c['h1']}</h1><p class="lead">{c['lead']}</p>
+  <p class="lead">{t(lang,f'Pas besoin d’Excel : chaque outil se calcule aussi en ligne, {money(lang, CALC_PRICE)} par résultat avec le calcul détaillé.',f'No Excel needed: every tool also runs online, {money(lang, CALC_PRICE)} per result with the detailed calculation.')}</p>
+</div></section>
+<section><div class="wrap">
+  <div class="grid-3 tools">{tool_cards(lang)}
+    <div class="service tool bundle">
+      <span class="tool-ref">{t(lang,'Ensemble','Bundle')}</span>
+      <h3>{t(lang,'Les 5 outils','All 5 tools')}</h3>
+      <p>{t(lang,f'Tous les calculateurs ci-dessus pour {money(lang, TOOLS_BUNDLE["price"])} au lieu de {money(lang, total)}.',f'Every calculator above for {money(lang, TOOLS_BUNDLE["price"])} instead of {money(lang, total)}.')}</p>
+      <div class="tool-actions">{buy_button(lang, t(lang,'Ensemble des 5 outils','Bundle of 5 tools'), TOOLS_BUNDLE['price'], TOOLS_BUNDLE['buy_url'])}</div>
+    </div>
+  </div>
+  <p class="tool-note">{t(lang,'Prix en dollars canadiens, taxes en sus.','Prices in Canadian dollars, plus applicable taxes.')}</p>
+</div></section>
+<section class="soft"><div class="wrap two-col"><div class="prose">
+  <h2>{t(lang,'Comment ça fonctionne','How it works')}</h2><ul class="checks">{how}</ul>
+  <div class="callout">{c['disclaimer']}</div>
+</div><div class="prose">
+  <h2>{t(lang,'Besoin d’un ingénieur pour votre projet?','Need an engineer on your project?')}</h2>
+  <p>{t(lang,'Nos ingénieurs font aussi la conception, la vérification et les inspections exigées par la Loi 122.','Our engineers also handle design, design checks and the inspections required by Bill 122.')}</p>
+  <a class="btn ghost" href="{url(lang,'services')}">{t(lang,'Voir nos services','See our services')}</a>
+</div></div></section>"""
+
+
+CALC_DEFS = json.load(open(os.path.join(ROOT, "server", "calc", "tools.json"), encoding="utf-8"))
+
+def calc_form(lang, tl):
+    """Online calculator: the visitor fills the inputs here; results come from
+    /calc/checkout.php -> Stripe -> /calc/result.php (nothing is computed in the page)."""
+    tid = tl["calc"]; fields = []
+    for d in CALC_DEFS[tid]["inputs"]:
+        key, fr, en, unit, default = d[:5]
+        label = fr if lang == "fr" else en
+        unit_html = f'<span class="unit">{unit}</span>' if unit else ""
+        if isinstance(d[5], dict):
+            opts = "".join(f'<option value="{v}"{" selected" if v == default else ""}>{lab[0] if lang == "fr" else lab[1]}</option>' for v, lab in d[5].items())
+            ctl = f'<select id="c-{key}" name="in[{key}]">{opts}</select>'
+        else:
+            ctl = f'<input id="c-{key}" name="in[{key}]" type="number" step="any" min="{d[5]}" max="{d[6]}" value="{default}" required inputmode="decimal">'
+        fields.append(f'<div class="calc-field"><label for="c-{key}">{label}</label><div class="calc-ctl">{ctl}{unit_html}</div></div>')
+    price = money(lang, CALC_PRICE)
+    return f"""
+<section class="soft" id="calculer"><div class="wrap">
+  <span class="eyebrow">{t(lang,'Calcul en ligne','Calculate online')}</span>
+  <h2>{t(lang,'Faites le calcul ici, sans Excel','Run the calculation here, no Excel needed')}</h2>
+  <p class="calc-intro">{t(lang,f'Saisissez vos données gratuitement. Les résultats et le calcul détaillé, prêts à imprimer en PDF, s’affichent après un paiement sécurisé de {price} par carte (Stripe). Taxes en sus pour les acheteurs canadiens.',f'Enter your inputs for free. The results and the detailed calculation, ready to print to PDF, appear after a secure {price} card payment (Stripe). Tax added for Canadian buyers.')}</p>
+  <form class="calc-form" method="post" action="/calc/checkout.php">
+    <input type="hidden" name="tool" value="{tid}"><input type="hidden" name="lang" value="{lang}">
+    <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="calc-grid">{''.join(fields)}</div>
+    <label class="calc-ack"><input type="checkbox" required> {t(lang,'Je comprends qu’il s’agit d’une aide au calcul pour professionnels et que je suis responsable des données saisies et de la vérification des résultats.','I understand this is a calculation aid for professionals and that I am responsible for the inputs and for checking the results.')}</label>
+    <button class="btn" type="submit">{t(lang,'Voir les résultats','See the results')} · {price}</button>
+  </form>
+</div></section>"""
+
+def render_tool(p):
+    lang, c, tl = p["lang"], p["content"], p["tool"]
+    feats = "".join(f"<li>{x}</li>" for x in c["features"])
+    return f"""
+<section class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="{url(lang,'index')}">{t(lang,'Accueil','Home')}</a> › <a href="{url(lang,'outils')}">{TOOLS_HUB[lang]['crumb']}</a> › {c['name']}</div>
+  <span class="eyebrow" style="color:var(--yellow)">{c['ref']}</span>
+  <h1>{c['name']}</h1><p class="lead">{c['lead']}</p>
+  <div class="cta"><a class="btn" href="#calculer">{t(lang,'Calculer en ligne','Calculate online')} · {money(lang, CALC_PRICE)}</a>{buy_button(lang, c['name'], tl['price'], tl['buy_url'], cls='btn light')}<span class="tool-format">{t(lang,'Excel (.xlsx) · bilingue FR / EN','Excel (.xlsx) · bilingual EN / FR')}</span></div>
+</div></section>
+<section><div class="wrap two-col">
+  <div class="prose">
+    <h2>{t(lang,'Ce que l’outil calcule','What it calculates')}</h2><ul class="checks">{feats}</ul>
+    <h2>{t(lang,'Limites','Limits')}</h2><p>{c['limits']}</p>
+    <div class="callout">{TOOLS_HUB[lang]['disclaimer']}</div>
+    <h2>{t(lang,'Inclus','Included')}</h2><ul class="checks">{''.join(f'<li>{x}</li>' for x in TOOLS_HUB[lang]['how'])}</ul>
+  </div>
+  <aside class="sticky"><img class="tool-shot" src="{PREFIX}/assets/img/tools/{tl['img']}.jpg" alt="{c['name']}" width="600" height="450">
+    <div class="tool-actions" style="margin-top:16px">{buy_button(lang, c['name'], tl['price'], tl['buy_url'])}</div>
+    <p class="tool-note">{t(lang,'Prix en dollars canadiens, taxes en sus.','Prices in Canadian dollars, plus applicable taxes.')}</p></aside>
+</div></section>
+{calc_form(lang, tl)}
+<section><div class="wrap">
+  <span class="eyebrow">{t(lang,'Autres outils','Other tools')}</span>
+  <div class="grid-2 tools" style="margin-top:20px">{tool_cards(lang, skip=p['key'])}</div>
+</div></section>"""
+
+RENDER = {"tools": render_tools, "tool": render_tool, "thanks": render_thanks, "home": render_home, "service": render_service, "simple": render_simple, "hub": render_hub, "category": render_category}
 
 # ---------------------------------------------------------------- build
 # Hero photos: drop <name>.jpg (or .webp) into assets/img/photos/ and rebuild.
@@ -604,6 +720,23 @@ def build():
         php = open(os.path.join(ROOT, "server", "accuse-reception.php"), encoding="utf-8").read()
         open(os.path.join(DIST, "accuse-reception.php"), "w", encoding="utf-8").write(
             php.replace("{{EMAIL}}", SITE["email"]).replace("{{PHONE}}", SITE["phone"]))
+    # online calculators (PHP, runs on the Doteasy host only; Stripe key lives outside the site, see DEPLOY.md)
+    if not PREVIEW:
+        cdir = os.path.join(DIST, "calc"); os.makedirs(cdir, exist_ok=True)
+        pages = {tl["calc"]: {l: url(l, tl["key"]) for l in ("fr", "en")} for tl in TOOLS}
+        prices = {tl["calc"]: int(round(tl.get("calc_price", CALC_PRICE) * 100)) for tl in TOOLS}
+        for name in ("lib.php", "page.php", "checkout.php", "result.php", "tools.json"):
+            src = open(os.path.join(ROOT, "server", "calc", name), encoding="utf-8").read()
+            if name == "lib.php":
+                src = (src.replace("{{EMAIL}}", SITE["email"]).replace("{{DOMAIN}}", SITE["domain"])
+                          .replace("{{PRICES}}", json.dumps(prices).replace("\\", "\\\\").replace("'", "\\'"))
+                          .replace("{{PAGES}}", json.dumps(pages).replace("\\", "\\\\").replace("'", "\\'")))
+            open(os.path.join(cdir, name), "w", encoding="utf-8").write(src)
+        open(os.path.join(cdir, ".htaccess"), "w").write(
+            '<FilesMatch "^(lib|page)\\.php$|\\.json$">\n'
+            "  <IfModule mod_authz_core.c>\n    Require all denied\n  </IfModule>\n"
+            "  <IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n  </IfModule>\n</FilesMatch>\n"
+            '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex"\n</IfModule>\n')
     # legacy WordPress URLs -> new pages (Netlify/Cloudflare _redirects format)
     open(os.path.join(DIST, "_redirects"), "w").write(
         "/our-services/* /services/ 301\n/our-services /services/ 301\n/contact-us/ /contact/ 301\n"

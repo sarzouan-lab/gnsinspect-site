@@ -106,3 +106,57 @@ Local equivalent: `PREVIEW_URL=https://sarzouan-lab.github.io/gnsinspect-site py
 - [ ] Google Business Profile claimed and pointing at https://gnsinspect.ca
 - [ ] GA4 tag added to `head()` in `build.py` (optional)
 - [ ] Old WordPress folder renamed, not deleted, for 30 days
+
+## Tools for professionals (paid calculators)
+
+The section at `/outils-ingenieurs/` and `/en/engineering-tools/` lists the Excel
+calculators. Products, prices and wording are in `content.py` → `TOOLS` and
+`TOOLS_BUNDLE`.
+
+- The paid `.xlsx` files are **not** in this repository (it is public). They are
+  delivered by the checkout service.
+- For each product, paste its checkout link (Payhip product page or Stripe Payment
+  Link, set up to deliver the file) into `"buy_url"`. While `buy_url` is empty the
+  button reads "Commander / Order" and opens an email to info@gnsinspect.ca.
+- Product images live in `assets/img/tools/`.
+
+### Online calculators (pay to see the result)
+
+Each tool page has a form (`#calculer`) where visitors enter their inputs for free.
+The results and the detailed calculation appear only after a card payment:
+
+1. The form posts to `/calc/checkout.php`, which checks the inputs and opens a
+   Stripe Checkout page. Nothing is calculated in the browser.
+2. After payment Stripe sends the buyer to `/calc/result.php?session_id=…`, which asks
+   Stripe whether that session is paid, then computes and shows the result with every
+   step, ready to print to PDF. The link keeps working for the buyer.
+
+Code: `server/calc/` (`lib.php` holds the formulas, `tools.json` the inputs, shared with
+`build.py`, which draws the forms). The price per result is `CALC_PRICE` in `content.py`
+(a tool can override it with `"calc_price"`).
+
+**Turning payments on** (once, by the owner):
+
+1. Open a Stripe account for GNS Inspect at stripe.com and finish its verification.
+2. In cPanel → File Manager, create the folder `gns-private` **next to** `public_html`
+   (not inside it), and in it a file `calc-config.php`:
+
+   ```php
+   <?php return [
+       'stripe_secret_key' => 'sk_live_…',   // Stripe → Developers → API keys
+       'stripe_tax' => true,                 // after step 3; leave out to charge no tax
+   ];
+   ```
+
+   Never put this key in the repository: it is public.
+3. Sales tax: in Stripe → Tax, add the GST/HST and Québec QST registrations, then set
+   `'stripe_tax' => true`. Stripe then adds the right tax for Canadian buyers from their
+   billing address (0.5% Stripe Tax fee per taxed sale) and none for other buyers.
+4. Stripe → Settings → Emails: turn on receipts for successful payments.
+5. Test with a `sk_test_…` key and the card 4242 4242 4242 4242 before using the live key.
+
+While no key is set, the button shows a page saying online payment opens soon, with an
+email link. Promotion codes made in Stripe (for free trials) are accepted at checkout.
+
+Local test without Stripe: `GNS_CALC_CONFIG=/path/mock.php php -S 127.0.0.1:8090 -t dist`
+with `mock.php` returning `['mock' => true]` (mock mode only works on localhost).

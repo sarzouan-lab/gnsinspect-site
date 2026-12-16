@@ -181,3 +181,57 @@ nav.main { gap: 18px; }
 /* Hero photo with a dark veil so the white text stays readable */
 .has-photo { background: linear-gradient(90deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,.80) 55%, rgba(17,17,17,.55) 100%), var(--photo) center / cover no-repeat; }
 .hero.has-photo::after { display: none; }
+
+/* Professional tools */
+.tools .tool img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 14px; display: block; }
+.tool-ref { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow-dark); margin-bottom: 6px; }
+.tool-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; flex-wrap: wrap; }
+.tool-actions .btn { margin-top: 0; }
+.price { font-size: 1.5rem; font-weight: 900; }
+.tool.bundle { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tool.bundle p { color: #ddd; }
+.tool.bundle .tool-ref { color: var(--yellow); }
+.tool-note { color: var(--grey); font-size: .9rem; margin-top: 18px; }
+.tool-shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.tool-format { color: #ddd; font-weight: 600; }
+.topbar a.pro { color: var(--yellow); font-weight: 700; }
+
+/* ---------- online calculators (form on tool pages, result pages in /calc/) */
+.calc-intro { max-width: 70ch; color: var(--grey); }
+.calc-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 20px; }
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.calc-field label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+.calc-ctl { display: flex; align-items: center; gap: 8px; }
+.calc-ctl input, .calc-ctl select { flex: 1; min-width: 0; font: inherit; padding: 9px 11px; border: 1px solid #c9c9c9; border-radius: 8px; background: #fff; }
+.calc-ctl input:focus, .calc-ctl select:focus { outline: 2px solid var(--yellow); border-color: var(--yellow); }
+.calc-ctl .unit { font-size: .85rem; color: var(--grey); min-width: 64px; }
+.calc-ack { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--grey); margin: 20px 0 16px; }
+.calc-ack input { margin-top: 4px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } .calc-form { padding: 18px; } }
+.calc-head { background: var(--ink); color: #fff; padding: 14px 0; }
+.calc-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.calc-brand { color: #fff; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.calc-head-note { font-size: .85rem; color: #ccc; }
+.calc-main { padding: 36px 20px 48px; max-width: 920px; }
+.calc-main h1 { font-size: 1.7rem; line-height: 1.25; margin: .2rem 0 1rem; }
+.calc-meta { color: var(--grey); font-size: .9rem; margin: 0; }
+.calc-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0; }
+.calc-note { font-size: .88rem; color: var(--grey); }
+.calc-table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: .95rem; }
+.calc-table th, .calc-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.calc-table th { font-weight: 600; width: 38%; }
+.calc-table td.expr { color: var(--grey); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; }
+.calc-table td.val { text-align: right; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc-table td.unit { color: var(--grey); white-space: nowrap; width: 1%; }
+.calc-table.results tr.res td.val { font-size: 1.05rem; }
+.calc-table.results { border-top: 3px solid var(--yellow); }
+.calc-table.inputs th { width: 60%; }
+.calc-foot { border-top: 1px solid var(--line); padding: 18px 0; font-size: .85rem; color: var(--grey); }
+@media print {
+  .noprint, .calc-foot a[href^="/"] { display: none !important; }
+  .calc-head { background: none; color: var(--ink); border-bottom: 2px solid var(--ink); }
+  .calc-brand, .calc-head-note { color: var(--ink); }
+  .calc-main { padding-top: 12px; }
+  .calc-table { font-size: 10pt; } .calc-table tr { break-inside: avoid; }
+}
