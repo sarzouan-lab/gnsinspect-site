@@ -23,7 +23,7 @@ SITE = {
         {"approved": True, "name": "David Bensimon, CPA", "role_fr": "Chef des finances et vice-président, Exploitation, HS Properties", "role_en": "CFO and VP Operations, HS Properties",
          "quote_en": "What I value most is predictability. GNS Inspect quotes a fixed price, delivers when they say they will, and gives us repair budgets we can plan around.",
          "quote_fr": "Ce que j’apprécie le plus, c’est la prévisibilité. GNS Inspect donne un prix fixe, livre à la date promise et nous remet des budgets de réparation sur lesquels nous pouvons planifier."},
-        {"approved": False, "name": "Elnaz Roohi", "role_fr": "Gestionnaire d’immeubles, HS Properties", "role_en": "Building Manager, HS Properties",
+        {"approved": True, "name": "Elnaz Roohi", "role_fr": "Gestionnaire des installations, HS Properties", "role_en": "Facilities Manager, HS Properties",
          "quote_en": "Scheduling inspections across several buildings is never simple. GNS Inspect works around our tenants and our operations, and the follow-up documents arrive without my having to chase.",
          "quote_fr": "Planifier des inspections dans plusieurs immeubles n’est jamais simple. GNS Inspect s’adapte à nos locataires et à nos activités, et les documents de suivi arrivent sans que j’aie à relancer."},
         {"approved": True, "name": "Steve Ohana", "role_fr": "Président et directeur général, Ohana Capital", "role_en": "President and Managing Director, Ohana Capital",
