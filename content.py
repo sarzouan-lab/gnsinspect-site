@@ -1085,7 +1085,7 @@ for _c in CATEGORIES:
 # that delivers the .xlsx file). While it is empty, the button opens an email order instead.
 # The paid .xlsx files are NOT stored in this public repository.
 TOOLS = [
-    {"key": "outil-poutre", "price": 15, "buy_url": "", "img": "01-beam",
+    {"key": "outil-poutre", "calc": "beam", "price": 15, "buy_url": "", "img": "01-beam",
      "slug": {"fr": "calculateur-poutre-portee-simple", "en": "simple-span-beam-calculator"},
      "fr": {"name": "Calculateur de poutre à portée simple", "ref": "CNB 2020 · combinaisons 1,4D et 1,25D + 1,5L",
             "card": "Réactions, moment et effort tranchant pondérés, flèches sous surcharge et totale, diagrammes.",
@@ -1097,7 +1097,7 @@ TOOLS = [
             "lead": "A simply supported beam under a uniform and a point load: governing factored forces, deflections and the L/360, L/240 check in seconds.",
             "features": ["Dead and live loads, uniform and point", "Exact governing Mf and Vf", "Live and total deflection against your limits", "Utilization ratios when you enter Mr and Vr", "Moment and deflection diagrams"],
             "limits": "Simple span only. Member resistance, lateral-torsional buckling, bearing and vibration are not computed."}},
-    {"key": "outil-neige", "price": 25, "buy_url": "", "img": "02-snow",
+    {"key": "outil-neige", "calc": "snow", "price": 25, "buy_url": "", "img": "02-snow",
      "slug": {"fr": "calculateur-charge-neige-toit-cnb-2020", "en": "roof-snow-load-calculator-nbcc-2020"},
      "fr": {"name": "Calculateur de charge de neige sur toit", "ref": "CNB 2020, article 4.1.6.2",
             "card": "S = Is[Ss(Cb·Cw·Cs·Ca) + Sr] avec Cb pour grands toits et coefficient de pente, aux ÉLU et ÉLS.",
@@ -1109,7 +1109,7 @@ TOOLS = [
             "lead": "The specified balanced roof snow load to NBCC 2020, including the large-roof Cb formula and both slope-factor curves.",
             "features": ["Large-roof Cb formula built in", "Slope factor for slippery and other roofs", "S at ULS and SLS and factored 1.5S", "Importance categories by drop-down", "You enter Ss and Sr for your municipality (Table C-2)"],
             "limits": "Balanced load only. Drifts, sliding, valleys and unbalanced loads must be checked separately."}},
-    {"key": "outil-vent", "price": 29, "buy_url": "", "img": "03-wind",
+    {"key": "outil-vent", "calc": "wind", "price": 29, "buy_url": "", "img": "03-wind",
      "slug": {"fr": "calculateur-vent-revetement-cnb-2020", "en": "wind-cladding-calculator-nbcc-2020"},
      "fr": {"name": "Calculateur de vent sur revêtements", "ref": "CNB 2020, articles 4.1.7.3 à 4.1.7.7",
             "card": "Pressions nettes vers l’intérieur et l’extérieur sur revêtements et éléments secondaires, ÉLU et ÉLS.",
@@ -1121,7 +1121,7 @@ TOOLS = [
             "lead": "Net wind pressures on a cladding element, fastener or secondary member, with the internal pressure of Table 4.1.7.7.",
             "features": ["Net inward pressure and suction", "Internal pressure categories 1, 2 and 3", "Open or rough terrain", "Specified, factored 1.4W and SLS values", "You enter q50 and the CgCp from Figure 4.1.7.6"],
             "limits": "Static procedure. Buildings that need the dynamic procedure or wind-tunnel testing are not covered."}},
-    {"key": "outil-armature", "price": 19, "buy_url": "", "img": "04-rebar",
+    {"key": "outil-armature", "calc": "rebar", "price": 19, "buy_url": "", "img": "04-rebar",
      "slug": {"fr": "calculateur-longueur-ancrage-chevauchement-csa-a23-3", "en": "rebar-development-lap-splice-calculator-csa-a23-3"},
      "fr": {"name": "Ancrage et chevauchement des armatures", "ref": "CSA A23.3-19, article 12",
             "card": "Longueur de développement, chevauchements classes A et B, compression et crochets, barres 10M à 55M.",
@@ -1133,7 +1133,7 @@ TOOLS = [
             "lead": "Development and lap splice lengths for CSA G30.18 bars by the simplified method of CSA A23.3.",
             "features": ["Tension development length (12.2.3)", "Class A and B lap splices", "Compression bars and standard hooks", "k1 to k4 factors from simple questions", "10M to 55M bars"],
             "limits": "Simplified method only. Bundled bars and seismic detailing are not covered."}},
-    {"key": "outil-rsi", "price": 19, "buy_url": "", "img": "05-rsi",
+    {"key": "outil-rsi", "calc": "rsi", "price": 19, "buy_url": "", "img": "05-rsi",
      "slug": {"fr": "calculateur-rsi-effective-mur", "en": "wall-effective-rsi-calculator"},
      "fr": {"name": "Calculateur de RSI effective d’un mur", "ref": "Chemins parallèles et plans isothermes",
             "card": "RSI effective, R impérial et coefficient U d’un mur à ossature de bois, avec vérification de l’exigence.",
@@ -1147,6 +1147,9 @@ TOOLS = [
             "limits": "Wood framing only. Linear and point thermal bridges are not included."}},
 ]
 TOOLS_BUNDLE = {"price": 79, "buy_url": ""}
+# Online calculators: inputs are free, results and the detailed calculation are shown
+# after a card payment through Stripe (server/calc/, see DEPLOY.md). Price per result, CAD.
+CALC_PRICE = 9
 
 TOOLS_HUB = {
     "slug": {"fr": "outils-ingenieurs", "en": "engineering-tools"},
