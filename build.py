@@ -115,6 +115,7 @@ def header(p):
         ("copropriete", t(lang, "Copropriété", "Condos")),
         ("energie", t(lang, "Énergie", "Energy")),
         ("tests", t(lang, "Tests", "Testing")),
+        ("environnement", t(lang, "Environnement", "Environmental")),
         ("services", t(lang, "Services", "Services")),
         ("contact", t(lang, "Contact", "Contact")),
     ]
@@ -131,6 +132,20 @@ def header(p):
 # production host, in the background, while the form itself goes to Web3Forms.
 # Not emitted on the GitHub Pages preview (no PHP there).
 ACK_SCRIPT = "" if PREVIEW else """<script>document.currentScript.previousElementSibling.addEventListener('submit',function(){try{navigator.sendBeacon('/accuse-reception.php',new FormData(this))}catch(e){}});</script>"""
+
+def env_fields(lang):
+    return f"""<div class="row">
+      <div><label>{t(lang,'Type de propriété','Property type')}</label><select name="type_propriete">
+        <option>{t(lang,'Industrielle','Industrial')}</option>
+        <option>{t(lang,'Commerciale','Commercial')}</option>
+        <option>{t(lang,'Multilogement (5 logements et plus)','Multi-residential (5+ units)')}</option>
+        <option>{t(lang,'Terrain vacant','Vacant land')}</option>
+        <option>{t(lang,'Autre','Other')}</option>
+      </select></div>
+      <div><label>{t(lang,'Échéance (clôture ou prêteur)','Deadline (closing or lender)')}</label><input name="echeance" type="date"></div>
+    </div>
+    <label>{t(lang,'Rapport adressé à (prêteur, facultatif)','Report addressed to (lender, optional)')}</label>
+    <input name="destinataire" maxlength="120">"""
 
 def quote_form(p, compact=False):
     lang = p["lang"]
@@ -173,8 +188,11 @@ def quote_form(p, compact=False):
       <option>{t(lang,'Syndicat de copropriété','Condo syndicate')}</option>
       <option>{t(lang,'Gestionnaire immobilier','Property manager')}</option>
       <option>{t(lang,'Propriétaire','Owner')}</option>
+      <option>{t(lang,'Prêteur ou courtier hypothécaire','Lender or mortgage broker')}</option>
+      <option>{t(lang,'Acheteur','Buyer')}</option>
       <option>{t(lang,'Autre','Other')}</option>
     </select>
+    {env_fields(lang) if p['key'] == 'environnement' else ''}
     <div class="row">
       <div><label>{t(lang,'Nom','Name')}</label><input name="nom" required></div>
       <div><label>{t(lang,'Téléphone','Phone')}</label><input name="telephone" type="tel" required></div>
@@ -518,9 +536,20 @@ def group_pointer(lang, group, skip=None, cls=None, only=None):
 def energy_pointer(lang, skip=None, cls=None):
     return group_pointer(lang, "energie", skip, cls or ('rows' if skip is None else 'grid-2'))
 
+def category_extras(lang, c):
+    partner = "".join(f"<li>{x}</li>" for x in c["partner"])
+    process = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in c.get("process", []))
+    lenders = "".join(f"<li>{x}</li>" for x in c.get("lenders", []))
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c.get("faq", []))
+    return f"""<h2>{c['partner_h2']}</h2><p>{c['partner_intro']}</p><ul class="checks">{partner}</ul>
+    <div class="callout">{c['partner_close']}</div>
+    {f"<h2>{c['process_h2']}</h2><ol class='steps'>{process}</ol>" if process else ""}
+    {f"<h2>{c['lenders_h2']}</h2><ul class='checks'>{lenders}</ul>" if lenders else ""}
+    {f"<h2>{t(lang,'Questions fréquentes','Frequently asked questions')}</h2><div class='faq'>{faq}</div>" if faq else ""}"""
+
 def render_category(p):
     lang, c = p["lang"], p["content"]
-    items = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in c["items"])
+    items = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in c["items"]).replace("[[tests]]", url(lang, "tests"))
     who = "".join(f"<li>{x}</li>" for x in c["for"])
     others = "".join(f'<li><a href="{url(lang, k["key"])}">{k[lang]["title"]}</a></li>' for k in CATEGORIES if k["key"] != p["key"])
     return f"""
@@ -534,12 +563,12 @@ def render_category(p):
     {group_pointer(lang, p["key"]) if p["key"] in GROUPS else ""}
     <h2>{t(lang,'Pour qui','Who it is for')}</h2><ul class="checks">{who}</ul>
     <h2>{t(lang,'Nos services','Our services')}</h2><ol class="steps">{items}</ol>
-    {cred(lang)}
+    {category_extras(lang, c) if c.get('partner') else cred(lang)}
     <h2>{t(lang,'Autres domaines','Other practice areas')}</h2><ul>{others}</ul>
   </div>
   <aside class="sticky">{quote_form(p)}</aside>
 </div></section>
-{cta_band(lang, {'energie': t(lang,'Un projet en efficacité énergétique?','An energy-efficiency project?'), 'copropriete': t(lang,'Carnet d’entretien et fonds de prévoyance : échéance août 2028.','Maintenance log and reserve fund study: August 2028 deadline.')}.get(p['key']))}"""
+{cta_band(lang, c.get('cta') or {'energie': t(lang,'Un projet en efficacité énergétique?','An energy-efficiency project?'), 'copropriete': t(lang,'Carnet d’entretien et fonds de prévoyance : échéance août 2028.','Maintenance log and reserve fund study: August 2028 deadline.')}.get(p['key']))}"""
 
 def render_thanks(p):
     lang, c = p["lang"], p["content"]
