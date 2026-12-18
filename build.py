@@ -153,7 +153,7 @@ def quote_form(p, compact=False):
     return f"""
 <div class="card" id="devis">
   <h3>{t(lang, 'Soumission en 24 h', 'Quote within 24 h')}</h3>
-  <div class="sub">{t(lang, 'Soumission écrite selon votre projet. Aucune obligation.', 'Written quote based on your project. No obligation.') if p.get('key') == 'environnement' else t(lang, 'Prix fixe confirmé par écrit. Aucune obligation.', 'Fixed price confirmed in writing. No obligation.')}</div>
+  <div class="sub">{t(lang, 'Prix fixe confirmé par écrit après évaluation de votre projet. Aucune obligation.', 'Fixed price confirmed in writing once we review your project. No obligation.') if p.get('key') == 'environnement' else t(lang, 'Prix fixe confirmé par écrit. Aucune obligation.', 'Fixed price confirmed in writing. No obligation.')}</div>
   <form action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="{f['web3forms_key']}">
     <input type="hidden" name="subject" value="{t(lang,'Nouvelle demande de soumission — gnsinspect.ca','New quote request — gnsinspect.ca')}">
