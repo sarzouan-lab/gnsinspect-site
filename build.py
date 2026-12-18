@@ -245,7 +245,7 @@ def footer(p):
 <footer><div class="wrap">
   <div>
     <a class="brand" href="{url(lang,'index')}" style="color:#fff"><img src="{PREFIX}/assets/img/logo-icon.png" alt="" width="46" height="46"><span>GNS <b style="color:var(--yellow)">INSPECT</b></span></a>
-    <p style="margin-top:12px">{t(lang, 'Firme d’ingénierie spécialisée dans la vérification des façades et des stationnements étagés exigée par le chapitre Bâtiment du Code de sécurité du Québec (Loi 122).', 'Engineering firm specialized in the façade and parking-structure verifications required by Chapter VIII of Québec’s Safety Code (Bill 122).')}</p>
+    <p style="margin-top:12px">{t(lang, 'Firme d’ingénierie du bâtiment au Québec : vérifications des façades et des stationnements (Loi 122), inspections d’immeubles, ingénierie de structure et de mécanique, évaluations environnementales, expertise et litiges, copropriétés et efficacité énergétique.', 'Québec building engineering firm: façade and parking verifications (Bill 122), building inspections, structural and mechanical engineering, environmental assessments, expert reports and litigation, condominiums and energy efficiency.')}</p>
   </div>
   <div><h4><a href="{url(lang,'services')}">{t(lang,'Services','Services')}</a></h4><ul>
     <li><a href="{url(lang,'facades')}">{t(lang,'Inspection de façades','Façade inspection')}</a></li>
