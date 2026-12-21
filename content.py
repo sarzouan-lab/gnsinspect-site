@@ -378,9 +378,10 @@ FR_MLI = {
     "why": ["Des ingénieurs en mécanique, en enveloppe et en structure du bâtiment : l’audit et les plans des mesures sous un même toit.",
             "Les mesures recommandées peuvent aussi être admissibles à un appui financier du programme Solutions efficaces d’Hydro-Québec, dont nous sommes partenaires.",
             "Un rapport d’état d’immeuble pour le prêteur peut être produit lors de la même visite.",
-            "Prix fixe confirmé par écrit avant de commencer."],
+            "À partir de 3 500 $ plus taxes; prix fixe confirmé par écrit avant de commencer."],
 }
 FR_MLI_FAQ = [
+    ("Combien coûte un audit énergétique APH Select?", "À partir de 3 500 $ plus taxes. Le prix final dépend de la superficie, du nombre de logements, de l’état de l’enveloppe et des systèmes, et des documents disponibles; nous le confirmons par écrit avant de commencer."),
     ("L’audit énergétique est-il obligatoire pour APH Select?", "Il l’est dès que vous réclamez des points en efficacité énergétique. La SCHL exige un rapport énergétique et une simulation préparés par un professionnel reconnu, que votre prêteur dépose avec la demande."),
     ("Un immeuble existant peut-il obtenir des points?", "Oui, en démontrant une réduction d’au moins 15 % de la consommation d’énergie par rapport à la situation de référence, grâce à des mesures réalisées ou prévues."),
     ("Que change la date du 30 septembre 2026 pour les constructions neuves?", "Les dossiers de construction neuve déposés après cette date sont évalués par rapport aux codes de 2020, plus exigeants. Un même bâtiment obtient donc moins de points qu’auparavant; il vaut mieux valider le niveau visé dès la conception."),
@@ -409,9 +410,10 @@ EN_MLI = {
     "why": ["Building mechanical, envelope and structural engineers: the audit and the drawings for the measures under one roof.",
             "The recommended measures may also qualify for financial assistance under Hydro-Québec’s Solutions efficaces program, in which we are a partner.",
             "A property condition report for the lender can be produced during the same visit.",
-            "Fixed price confirmed in writing before we start."],
+            "From $3,500 plus taxes; fixed price confirmed in writing before we start."],
 }
 EN_MLI_FAQ = [
+    ("How much does an MLI Select energy audit cost?", "From $3,500 plus taxes. The final price depends on floor area, number of units, the condition of the envelope and systems, and the documents available; we confirm it in writing before we start."),
     ("Is the energy audit mandatory for MLI Select?", "It is as soon as you claim energy-efficiency points. CMHC requires an energy report and a simulation prepared by a recognized professional, which your lender files with the application."),
     ("Can an existing building earn points?", "Yes, by demonstrating a reduction of at least 15% in energy consumption against the baseline, through measures completed or planned."),
     ("What does September 30, 2026 change for new construction?", "New-construction files submitted after that date are assessed against the 2020 codes, which are more demanding. The same building therefore earns fewer points than before; it is worth validating the target level at design stage."),
@@ -889,7 +891,7 @@ CATEGORIES = [
             "lead": "Quand un défaut apparaît après l’achat ou qu’un entrepreneur conteste sa responsabilité, un rapport d’expertise signé par un ingénieur établit la cause, la gravité et le coût de correction.",
             "for": ["Propriétaires et acheteurs confrontés à un vice caché", "Avocats et assureurs ayant besoin d’un témoin expert", "Syndicats en litige avec un constructeur ou un entrepreneur"],
             "items": [("Vices cachés", "Diagnostic, chronologie, lien avec la vente, estimation des correctifs."),
-                      ("Infiltration d’eau", "Origine de l’eau (toiture, enveloppe, fondations, plomberie), essais d’arrosage, recommandations."),
+                      ("Infiltration d’eau", "Origine de l’eau (toiture, enveloppe, fondations, plomberie), essais d’arrosage, recommandations. À partir de 2 000 $ plus taxes."),
                       ("Ocre ferreuse et pyrite", "Échantillonnage, analyse en laboratoire, solutions de drainage ou de remplacement de dalle."),
                       ("Qualité de l’eau et de l’air", "Moisissures, amiante, radon, eau potable : prélèvements et interprétation."),
                       ("Expertise légale", "Rapport conforme aux exigences des tribunaux, témoignage d’expert, contre-expertise."),
@@ -900,7 +902,7 @@ CATEGORIES = [
             "lead": "When a defect appears after purchase or a contractor disputes liability, an engineer-signed expert report establishes cause, severity and the cost to correct.",
             "for": ["Owners and buyers facing a latent defect", "Lawyers and insurers needing an expert witness", "Syndicates in dispute with a builder or contractor"],
             "items": [("Latent defects", "Diagnosis, timeline, link to the sale, correction estimate."),
-                      ("Water infiltration", "Source of water (roof, envelope, foundations, plumbing), water testing, recommendations."),
+                      ("Water infiltration", "Source of water (roof, envelope, foundations, plumbing), water testing, recommendations. From $2,000 plus taxes."),
                       ("Iron ochre and pyrite", "Sampling, laboratory analysis, drainage or slab replacement solutions."),
                       ("Water and air quality", "Mould, asbestos, radon, potable water: sampling and interpretation."),
                       ("Legal expertise", "Court-compliant reports, expert testimony, counter-expertise."),
@@ -1143,14 +1145,14 @@ CATEGORY_FAQ = {
             ("Votre rapport est-il recevable devant le tribunal?", "Oui. Le rapport d’expertise est signé par un ingénieur et rédigé selon les exigences des tribunaux; nous pouvons témoigner comme experts."),
             ("Pouvez-vous trouver la source d’une infiltration sans ouvrir les murs?", "Souvent, oui : thermographie infrarouge, relevés d’humidité et essais d’arrosage ciblés. Si une ouverture exploratoire est nécessaire, elle est limitée et faite avec votre accord."),
             ("Travaillez-vous pour les assureurs, les avocats et les syndicats?", "Oui. Nous intervenons pour des propriétaires, des syndicats de copropriété, des assureurs et des avocats, en expertise comme en contre-expertise."),
-            ("Combien coûte une expertise?", "Après l’examen de vos photos et documents, nous confirmons un prix fixe par écrit, avec le coût d’une visite des lieux si elle est nécessaire."),
+            ("Combien coûte une expertise en infiltration d’eau?", "À partir de 2 000 $ plus taxes pour l’analyse et le rapport écrit. Après l’examen de vos photos et documents, nous confirmons un prix fixe par écrit, avec le coût d’une visite des lieux si elle est nécessaire."),
         ],
         "en": [
             ("How soon must I report a latent defect?", "Québec’s Civil Code requires written notice to the seller within a reasonable time after you discover the defect (art. 1739). Have the defect documented quickly and, unless it is an emergency, give the seller a chance to see it before repairs. Your lawyer will advise you on the legal side."),
             ("Will your report stand up in court?", "Yes. The expert report is signed by an engineer and written to court requirements, and we can testify as expert witnesses."),
             ("Can you find the source of a leak without opening walls?", "Often, yes: infrared thermography, moisture readings and targeted water testing. If an exploratory opening is needed, it is kept small and done with your consent."),
             ("Do you work for insurers, lawyers and syndicates?", "Yes. We act for owners, condominium syndicates, insurers and lawyers, for both expert reports and counter-expertise."),
-            ("How much does an expert report cost?", "Once we have reviewed your photos and documents, we confirm a fixed price in writing, with the cost of a site visit if one is needed."),
+            ("How much does a water infiltration expert report cost?", "From $2,000 plus taxes for the analysis and written report. Once we have reviewed your photos and documents, we confirm a fixed price in writing, with the cost of a site visit if one is needed."),
         ]},
     "structure": {
         "fr": [
