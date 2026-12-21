@@ -1118,6 +1118,121 @@ SEO_TITLES = {
     "energie": {"fr": "Efficacité énergétique, partenaire Hydro-Québec", "en": "Energy Efficiency, Hydro-Québec Program Partner"},
 }
 
+
+# ------------------------------------------------------------------ FAQs for the broad service pages (Dec 2026)
+# Kept factual: no amounts; prices are confirmed in writing per project.
+CATEGORY_FAQ = {
+    "inspections-immeubles": {
+        "fr": [
+            ("Quelle est la différence entre un inspecteur en bâtiment et un ingénieur?", "L’inspecteur fait un examen visuel selon une norme de pratique et exclut les avis d’ingénierie. Notre rapport est signé par un ingénieur membre de l’OIQ, qui peut se prononcer sur la structure, la cause des défauts et le coût des correctifs."),
+            ("Mon prêteur exige un rapport d’état d’immeuble : le vôtre est-il accepté?", "Nos rapports sont acceptés par la Banque Scotia, la Banque Nationale, la Banque Laurentienne, First National et la CIBC. Envoyez-nous les exigences de votre prêteur : nous suivons son format."),
+            ("J’ai une promesse d’achat avec une date limite : pouvez-vous suivre?", "Indiquez-nous la date limite de votre condition d’inspection dans le formulaire. Nous planifions la visite et la remise du rapport en fonction de cette date."),
+            ("Inspectez-vous les plex, les immeubles à revenus et les bâtiments commerciaux?", "Oui : duplex à multilogements, immeubles à revenus, bâtiments commerciaux et industriels légers."),
+            ("Combien coûte une inspection d’immeuble?", "Le prix dépend de la superficie, du nombre de logements, de l’âge et de l’accès. Nous confirmons un prix fixe par écrit avant la visite."),
+        ],
+        "en": [
+            ("What is the difference between a home inspector and an engineer?", "A home inspector does a visual review under a standard of practice and excludes engineering opinions. Our report is signed by an engineer who is a member of the OIQ, who can give an opinion on the structure, the cause of defects and the cost of repairs."),
+            ("My lender requires a property condition report: is yours accepted?", "Our reports are accepted by Scotiabank, National Bank, Laurentian Bank, First National and CIBC. Send us your lender’s requirements and we follow its format."),
+            ("My offer has an inspection deadline: can you meet it?", "Give us your inspection condition deadline in the form. We schedule the visit and the report around that date."),
+            ("Do you inspect plexes, income properties and commercial buildings?", "Yes: duplexes to multi-unit buildings, income properties, commercial and light industrial buildings."),
+            ("How much does a building inspection cost?", "Price depends on floor area, number of units, age and access. We confirm a fixed price in writing before the visit."),
+        ]},
+    "expertise": {
+        "fr": [
+            ("Dans quel délai dois-je dénoncer un vice caché?", "Le Code civil du Québec exige un avis écrit au vendeur dans un délai raisonnable après la découverte du vice (art. 1739). Faites documenter le défaut rapidement et, sauf urgence, laissez au vendeur la possibilité de le constater avant de réparer. Votre avocat vous conseillera sur l’aspect juridique."),
+            ("Votre rapport est-il recevable devant le tribunal?", "Oui. Le rapport d’expertise est signé par un ingénieur et rédigé selon les exigences des tribunaux; nous pouvons témoigner comme experts."),
+            ("Pouvez-vous trouver la source d’une infiltration sans ouvrir les murs?", "Souvent, oui : thermographie infrarouge, relevés d’humidité et essais d’arrosage ciblés. Si une ouverture exploratoire est nécessaire, elle est limitée et faite avec votre accord."),
+            ("Travaillez-vous pour les assureurs, les avocats et les syndicats?", "Oui. Nous intervenons pour des propriétaires, des syndicats de copropriété, des assureurs et des avocats, en expertise comme en contre-expertise."),
+            ("Combien coûte une expertise?", "Après l’examen de vos photos et documents, nous confirmons un prix fixe par écrit, avec le coût d’une visite des lieux si elle est nécessaire."),
+        ],
+        "en": [
+            ("How soon must I report a latent defect?", "Québec’s Civil Code requires written notice to the seller within a reasonable time after you discover the defect (art. 1739). Have the defect documented quickly and, unless it is an emergency, give the seller a chance to see it before repairs. Your lawyer will advise you on the legal side."),
+            ("Will your report stand up in court?", "Yes. The expert report is signed by an engineer and written to court requirements, and we can testify as expert witnesses."),
+            ("Can you find the source of a leak without opening walls?", "Often, yes: infrared thermography, moisture readings and targeted water testing. If an exploratory opening is needed, it is kept small and done with your consent."),
+            ("Do you work for insurers, lawyers and syndicates?", "Yes. We act for owners, condominium syndicates, insurers and lawyers, for both expert reports and counter-expertise."),
+            ("How much does an expert report cost?", "Once we have reviewed your photos and documents, we confirm a fixed price in writing, with the cost of a site visit if one is needed."),
+        ]},
+    "structure": {
+        "fr": [
+            ("Faut-il un ingénieur pour retirer un mur porteur ou une colonne?", "Oui. Retirer un élément porteur exige un calcul de transfert de charge et, en général, des plans signés pour obtenir le permis municipal. Nous concevons la poutre ou le transfert et surveillons l’installation."),
+            ("Mon toit peut-il supporter une nouvelle unité de climatisation ou des panneaux solaires?", "Nous vérifions la capacité de la structure existante et concevons le renforcement si nécessaire, avec des plans signés pour l’entrepreneur."),
+            ("Signez-vous des dessins d’atelier?", "Oui : acier, aluminium, panneaux et enveloppe, pour la fabrication et l’installation."),
+            ("Faites-vous la surveillance des travaux?", "Oui. Nous visitons le chantier, émettons des rapports de surveillance et une attestation de conformité pour la municipalité et l’assureur."),
+            ("Que dois-je fournir pour obtenir une soumission?", "L’adresse, une description des travaux, les plans existants si vous les avez et quelques photos. Nous confirmons un prix fixe par écrit."),
+        ],
+        "en": [
+            ("Do I need an engineer to remove a bearing wall or column?", "Yes. Removing a load-bearing element requires a load-transfer calculation and, in general, sealed drawings to obtain the municipal permit. We design the beam or transfer and oversee the installation."),
+            ("Can my roof carry a new rooftop unit or solar panels?", "We check the capacity of the existing structure and design any reinforcement needed, with sealed drawings for your contractor."),
+            ("Do you seal shop drawings?", "Yes: steel, aluminum, panels and envelope, for fabrication and installation."),
+            ("Do you oversee construction?", "Yes. We visit the site and issue oversight reports and a compliance letter for the municipality and the insurer."),
+            ("What do I need to send for a quote?", "The address, a description of the work, existing drawings if you have them and a few photos. We confirm a fixed price in writing."),
+        ]},
+    "mecanique": {
+        "fr": [
+            ("Faut-il des plans d’ingénieur pour remplacer une unité de toit?", "Selon la municipalité et l’ampleur des travaux, des plans signés peuvent être exigés pour le permis. Nous préparons les plans et vérifions la structure du toit sous le nouvel appareil."),
+            ("Pouvez-vous régler des plaintes de confort ou de qualité de l’air?", "Oui. Nous mesurons la température, l’humidité, le CO2 et les débits d’air, trouvons la cause et recommandons les correctifs."),
+            ("Coordonnez-vous la mécanique avec la structure?", "Oui. Nos équipes de mécanique et de structure travaillent ensemble pour les unités en toiture et les ouvertures."),
+            ("Mes travaux peuvent-ils être subventionnés?", "Les thermopompes, la récupération de chaleur et les contrôles peuvent être admissibles aux programmes d’Hydro-Québec. GNS Inspect est partenaire du programme Solutions efficaces et vérifie l’admissibilité de vos mesures."),
+            ("Combien coûtent des plans CVAC?", "Le prix dépend de la taille du bâtiment et de la complexité du système. Nous confirmons un prix fixe par écrit."),
+        ],
+        "en": [
+            ("Do I need engineering drawings to replace a rooftop unit?", "Depending on the municipality and the scope of work, sealed drawings may be required for the permit. We prepare the drawings and check the roof structure under the new unit."),
+            ("Can you resolve comfort or air-quality complaints?", "Yes. We measure temperature, humidity, CO2 and airflow, find the cause and recommend corrective measures."),
+            ("Do you coordinate mechanical and structural work?", "Yes. Our mechanical and structural teams work together on rooftop units and openings."),
+            ("Can my project get financial assistance?", "Heat pumps, heat recovery and controls can qualify for Hydro-Québec programs. GNS Inspect is a partner in the Solutions efficaces program and checks whether your measures qualify."),
+            ("How much do HVAC drawings cost?", "Price depends on the size of the building and the complexity of the system. We confirm a fixed price in writing."),
+        ]},
+    "tests": {
+        "fr": [
+            ("Quand faut-il mesurer le radon?", "Santé Canada recommande une mesure d’au moins trois mois, idéalement pendant la saison de chauffage, au niveau habité le plus bas. Le résultat est comparé à la ligne directrice de 200 Bq/m³."),
+            ("Dois-je faire repérer l’amiante avant des travaux?", "Oui. La réglementation de la CNESST oblige à localiser les flocages dans les bâtiments construits avant le 15 février 1990 et les calorifuges dans ceux construits avant le 20 mai 1999, et à vérifier les matériaux touchés avant des travaux."),
+            ("Un test d’air suffit-il pour les moisissures?", "Les prélèvements d’air confirment une contamination, mais il faut aussi trouver la source d’eau. Nous combinons inspection, relevés d’humidité et prélèvements pour un diagnostic complet."),
+            ("Vendez-vous des travaux de décontamination?", "Non. Nous testons et faisons rapport seulement : nous n’avons aucun intérêt à trouver un problème."),
+            ("Combien coûte un test?", "Le prix dépend du nombre de prélèvements et d’analyses. Nous confirmons un prix fixe par écrit avant la visite."),
+        ],
+        "en": [
+            ("When should radon be measured?", "Health Canada recommends a measurement of at least three months, ideally during the heating season, on the lowest lived-in level. The result is compared with the guideline of 200 Bq/m³."),
+            ("Do I need an asbestos survey before renovation?", "Yes. CNESST rules require locating sprayed-on insulation in buildings built before February 15, 1990 and pipe and equipment insulation in buildings built before May 20, 1999, and checking the materials affected before work."),
+            ("Is an air test enough for mould?", "Air samples confirm contamination, but the water source must also be found. We combine inspection, moisture readings and sampling for a full diagnosis."),
+            ("Do you sell decontamination work?", "No. We test and report only, so we have no interest in finding a problem."),
+            ("How much does testing cost?", "Price depends on the number of samples and analyses. We confirm a fixed price in writing before the visit."),
+        ]},
+    "copropriete": {
+        "fr": [
+            ("Quelle est l’échéance pour l’étude du fonds de prévoyance et le carnet d’entretien?", "Les syndicats existants doivent les obtenir au plus tard le 15 août 2028, soit trois ans et un jour après l’entrée en vigueur du règlement le 14 août 2025. L’étude du fonds de prévoyance est ensuite refaite tous les 5 ans."),
+            ("Qui peut préparer l’étude du fonds de prévoyance?", "Un professionnel admissible au sens du règlement. Nos études et nos carnets sont signés par un ingénieur membre de l’OIQ."),
+            ("Peut-on combiner la Loi 122 et la Loi 16?", "Oui. Une même visite peut servir à la vérification des façades ou du stationnement et à l’étude du fonds de prévoyance, et nos recommandations sont reprises dans le carnet d’entretien."),
+            ("Présentez-vous les résultats en assemblée?", "Oui. Nous présentons les conclusions et les scénarios de cotisation au conseil ou à l’assemblée des copropriétaires."),
+            ("Combien coûte une étude du fonds de prévoyance?", "Le prix dépend du nombre d’unités et de composantes communes. Nous confirmons un prix fixe par écrit."),
+        ],
+        "en": [
+            ("What is the deadline for the reserve fund study and maintenance log?", "Existing syndicates must obtain them no later than August 15, 2028, three years and one day after the regulation came into force on August 14, 2025. The reserve fund study is then renewed every 5 years."),
+            ("Who can prepare the reserve fund study?", "A professional eligible under the regulation. Our studies and logs are signed by an engineer who is a member of the OIQ."),
+            ("Can Bill 122 and Bill 16 work be combined?", "Yes. One visit can serve the façade or parking verification and the reserve fund study, and our recommendations carry into the maintenance log."),
+            ("Do you present the results at the assembly?", "Yes. We present the findings and contribution scenarios to the board or the co-owners’ assembly."),
+            ("How much does a reserve fund study cost?", "Price depends on the number of units and common components. We confirm a fixed price in writing."),
+        ]},
+    "energie": {
+        "fr": [
+            ("Mon bâtiment est-il admissible au remboursement de l’analyse énergétique?", "Pour le volet Analyse énergétique, le bâtiment doit être alimenté par Hydro-Québec et consommer 1 GWh d’électricité ou plus par année. Envoyez-nous vos factures : nous vérifions l’admissibilité sans frais."),
+            ("Combien Hydro-Québec rembourse-t-elle?", "Jusqu’à 50 000 $ pour une analyse en efficacité énergétique, ou 60 000 $ si elle couvre aussi la gestion de la demande de puissance."),
+            ("Quelle est la différence avec un audit APH Select?", "L’analyse énergétique d’Hydro-Québec finance des mesures d’économie. L’audit APH Select démontre à la SCHL une réduction de 15 %, 25 % ou 40 % de la consommation pour obtenir des points de financement. Nous faisons les deux et pouvons les arrimer."),
+            ("Peut-on cumuler plusieurs aides financières?", "Souvent, oui. Nous montons le dossier en combinant les aides d’Hydro-Québec, les programmes gouvernementaux et le financement APH Select, selon les règles de chaque programme."),
+            ("Combien coûte une étude énergétique?", "Le prix est fixe et confirmé par écrit. Pour une analyse admissible, Hydro-Québec rembourse jusqu’aux plafonds du programme."),
+        ],
+        "en": [
+            ("Does my building qualify for a reimbursed energy analysis?", "For the Energy Analysis component, the building must be supplied by Hydro-Québec and use 1 GWh of electricity or more a year. Send us your bills and we check eligibility at no charge."),
+            ("How much does Hydro-Québec reimburse?", "Up to $50,000 for an energy-efficiency analysis, or $60,000 when it also covers demand response."),
+            ("How is this different from an MLI Select audit?", "Hydro-Québec’s energy analysis funds savings measures. An MLI Select audit shows CMHC a 15%, 25% or 40% cut in energy use to earn financing points. We do both and can align them."),
+            ("Can several programs be combined?", "Often, yes. We build the file by combining Hydro-Québec assistance, government programs and MLI Select financing, under each program’s rules."),
+            ("How much does an energy study cost?", "The price is fixed and confirmed in writing. For an eligible analysis, Hydro-Québec reimburses up to the program caps."),
+        ]},
+}
+for _c in CATEGORIES:
+    for _l in ("fr", "en"):
+        if _c["key"] in CATEGORY_FAQ and not _c[_l].get("faq"):
+            _c[_l]["faq"] = CATEGORY_FAQ[_c["key"]][_l]
+
 # Register one page per category and language
 for _c in CATEGORIES:
     for _l in ("fr", "en"):
