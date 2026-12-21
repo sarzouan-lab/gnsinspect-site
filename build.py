@@ -294,6 +294,53 @@ def jsonld(p):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
     return {"@context": "https://schema.org", "@graph": graph}
 
+
+# ---------------------------------------------------------------- self-check tools (Dec 2026)
+# Small client-side checkers. Indicative only; each ends with a link to the quote form.
+def _tool(title, intro, fields, button, script, note):
+    return f"""<form class="tool" onsubmit="return false" novalidate><h3>{title}</h3><p>{intro}</p>
+<div class="row">{fields}</div><button type="button" class="btn">{button}</button><div class="out" aria-live="polite"></div>
+<p class="note">{note}</p></form><script>(function(){{var f=document.currentScript.previousElementSibling,o=f.querySelector('.out');
+f.querySelector('button').addEventListener('click',function(){{{script}}});}})();</script>"""
+
+def tool_html(lang, key):
+    fr = lang == "fr"
+    devis = '<a href="#devis">' + ("Demander une soumission" if fr else "Request a quote") + '</a>'
+    M = ("['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']" if fr
+         else "['January','February','March','April','May','June','July','August','September','October','November','December']")
+    if key == "facades":
+        fields = (f'<label>{t(lang,"Étages hors sol","Storeys above ground")}<input name="st" type="number" min="1" max="99" inputmode="numeric"></label>'
+                  f'<label>{t(lang,"Année de construction","Year built")}<input name="yr" type="number" min="1800" max="2100" inputmode="numeric"></label>'
+                  f'<label>{t(lang,"Dernier rapport de vérification (facultatif)","Last verification report (optional)")}<input name="last" type="month"></label>')
+        script = f"""var M={M},st=+f.st.value,yr=+f.yr.value,last=f.last.value,now=new Date(),cy=now.getFullYear(),d=' {devis}';
+if(!st){{o.innerHTML='{t(lang,"Indiquez le nombre d’étages hors sol.","Enter the number of storeys above ground.")}';return;}}
+if(st<5){{o.innerHTML='{t(lang,"Non visé : la vérification des façades s’applique aux bâtiments de 5 étages ou plus hors sol.","Not covered: façade verification applies to buildings of 5 storeys or more above ground.")}';return;}}
+if(last){{var p=last.split('-'),y=+p[0]+5,m=+p[1]-1,due=new Date(y,m,1);
+ o.innerHTML=(due<now?'{t(lang,"Visé. Votre prochain rapport était dû en ","Covered. Your next report was due in ")}'+M[m]+' '+y+'{t(lang,". Il est en retard."," and is overdue.")}':'{t(lang,"Visé. Prochain rapport dû au plus tard en ","Covered. Your next report is due by ")}'+M[m]+' '+y+'.')+d;return;}}
+if(!yr){{o.innerHTML='{t(lang,"Visé. Indiquez l’année de construction ou la date du dernier rapport pour connaître votre échéance.","Covered. Enter the year built or the date of the last report to see your deadline.")}'+d;return;}}
+o.innerHTML=(yr+10<=cy?'{t(lang,"Visé. Sans rapport à ce jour, la vérification est déjà due : le premier rapport devait être produit au 10e anniversaire de la construction, en ","Covered. With no report so far, the verification is already due: the first report was due on the 10th anniversary of construction, in ")}'+(yr+10)+'.':'{t(lang,"Visé. Premier rapport dû au plus tard au 10e anniversaire de la construction, en ","Covered. First report due no later than the 10th anniversary of construction, in ")}'+(yr+10)+'{t(lang,", puis tous les 5 ans.",", then every 5 years.")}')+d;"""
+        return _tool(t(lang, "Votre immeuble est-il visé? Quand tombe votre échéance?", "Is your building covered? When is your report due?"),
+                     t(lang, "Trois réponses suffisent.", "Three answers are enough."), fields, t(lang, "Vérifier", "Check"), script,
+                     t(lang, "Outil indicatif fondé sur le chapitre Bâtiment du Code de sécurité : premier rapport au 10e anniversaire de la construction, puis tous les 5 ans. Nous confirmons votre date exacte sans frais.",
+                       "Indicative tool based on the Building chapter of Québec’s Safety Code: first report on the 10th anniversary of construction, then every 5 years. We confirm your exact date at no charge."))
+    if key == "divulgation":
+        fields = (f'<label>{t(lang,"Usage principal","Main use")}<select name="use"><option value="res">{t(lang,"Résidentiel","Residential")}</option><option value="com">{t(lang,"Commercial ou institutionnel","Commercial or institutional")}</option><option value="ind">{t(lang,"Industriel","Industrial")}</option></select></label>'
+                  f'<label>{t(lang,"Superficie (m²)","Floor area (m²)")}<input name="area" type="number" min="0" inputmode="numeric"></label>'
+                  f'<label>{t(lang,"Nombre de logements","Number of dwellings")}<input name="units" type="number" min="0" inputmode="numeric"></label>')
+        script = f"""var u=f.use.value,a=+f.area.value||0,n=+f.units.value||0,now=new Date(),y=now.getFullYear(),d=' {devis}';
+if(now>new Date(y,5,30,23,59))y++;
+if(u==='ind'){{o.innerHTML='{t(lang,"Probablement exclu : les bâtiments dont l’usage prédominant est industriel sont exclus du règlement. Écrivez-nous pour confirmer.","Probably excluded: buildings whose predominant use is industrial are excluded from the by-law. Write to us to confirm.")}'+d;return;}}
+if(a>=2000||(u==='res'&&n>=25)){{o.innerHTML='{t(lang,"Visé. Votre prochaine divulgation, sur la consommation de ","Covered. Your next disclosure, on the energy used in ")}'+(y-1)+'{t(lang,", est due au plus tard le 30 juin ",", is due by June 30, ")}'+y+'.'+d;return;}}
+o.innerHTML='{t(lang,"Non visé selon ces réponses : le règlement s’applique aux bâtiments de 2 000 m² et plus, ou de 25 logements et plus.","Not covered based on these answers: the by-law applies to buildings of 2,000 m² or more, or with 25 or more dwellings.")}';"""
+        return _tool(t(lang, "Votre immeuble doit-il divulguer sa consommation?", "Does your building have to disclose its energy use?"),
+                     t(lang, "Vérifiez en trois réponses (2 000 m² = 21 528 pi²).", "Check in three answers (2,000 m² = 21,528 sq ft)."), fields, t(lang, "Vérifier", "Check"), script,
+                     t(lang, "Outil indicatif fondé sur le Règlement 21-042 de la Ville de Montréal. Certains établissements soumis à la déclaration provinciale des émissions sont aussi exclus.",
+                       "Indicative tool based on the City of Montréal’s By-law 21-042. Some facilities subject to provincial emissions reporting are also excluded."))
+    if key in ("fonds", "carnet", "copropriete"):
+        return f"""<div class="tool countdown"><b data-days>…</b> <span>{t(lang,"jours avant le 15 août 2028, date limite pour l’étude du fonds de prévoyance et le carnet d’entretien des syndicats existants.","days left before August 15, 2028, the deadline for existing syndicates’ reserve fund study and maintenance log.")}</span> {devis}</div>
+<script>(function(){{var e=document.currentScript.previousElementSibling.querySelector('[data-days]'),n=Math.ceil((new Date(2028,7,15)-new Date())/864e5);e.textContent=n>0?n:0;}})();</script>"""
+    return ""
+
 # ---------------------------------------------------------------- page bodies
 def testimonials(lang):
     items = [x for x in (SITE.get("testimonials") or []) if x.get("approved")]
@@ -437,6 +484,7 @@ def render_service(p):
   <div class="prose">
     <h2>{c['who_h2']}</h2><ul class="checks">{who}</ul>
     <div class="callout">{c['callout']}</div>
+    {tool_html(lang, p['key'])}
     <h2>{c['includes_h2']}</h2><ol class="steps">{incl}</ol>
     <h2>{c['why_h2']}</h2><ul class="checks">{why}</ul>
     {cred(lang)}
@@ -547,6 +595,10 @@ def category_extras(lang, c):
     {f"<h2>{c['lenders_h2']}</h2><ul class='checks'>{lenders}</ul>" if lenders else ""}
     {f"<h2>{t(lang,'Questions fréquentes','Frequently asked questions')}</h2><div class='faq'>{faq}</div>" if faq else ""}"""
 
+def category_faq(lang, c):
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c.get("faq", []))
+    return f"<h2>{t(lang,'Questions fréquentes','Frequently asked questions')}</h2><div class='faq'>{faq}</div>" if faq else ""
+
 def render_category(p):
     lang, c = p["lang"], p["content"]
     items = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in c["items"]).replace("[[tests]]", url(lang, "tests"))
@@ -561,9 +613,10 @@ def render_category(p):
 <section><div class="wrap two-col">
   <div class="prose">
     {group_pointer(lang, p["key"]) if p["key"] in GROUPS else ""}
+    {tool_html(lang, p['key'])}
     <h2>{t(lang,'Pour qui','Who it is for')}</h2><ul class="checks">{who}</ul>
     <h2>{t(lang,'Nos services','Our services')}</h2><ol class="steps">{items}</ol>
-    {category_extras(lang, c) if c.get('partner') else cred(lang)}
+    {category_extras(lang, c) if c.get('partner') else cred(lang) + category_faq(lang, c)}
     <h2>{t(lang,'Autres domaines','Other practice areas')}</h2><ul>{others}</ul>
   </div>
   <aside class="sticky">{quote_form(p)}</aside>

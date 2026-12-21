@@ -181,3 +181,14 @@ nav.main { gap: 18px; }
 /* Hero photo with a dark veil so the white text stays readable */
 .has-photo { background: linear-gradient(90deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,.80) 55%, rgba(17,17,17,.55) 100%), var(--photo) center / cover no-repeat; }
 .hero.has-photo::after { display: none; }
+/* self-check tools */
+.tool { border: 2px solid var(--yellow); border-radius: var(--radius); padding: 20px 22px; background: #fff; margin: 24px 0; }
+.tool h3 { margin-bottom: .3em; }
+.tool .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; }
+.tool label { display: block; font-weight: 600; font-size: .9rem; }
+.tool label input, .tool label select { margin-top: 4px; }
+.tool button { cursor: pointer; font: inherit; }
+.tool .out { margin-top: 14px; font-weight: 600; }
+.tool .note { font-size: .82rem; color: var(--grey); margin: 12px 0 0; }
+.tool.countdown { background: #fff8e6; }
+.tool.countdown b { font-size: 1.6rem; color: var(--yellow-dark); }
