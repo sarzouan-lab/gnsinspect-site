@@ -593,7 +593,16 @@ def category_extras(lang, c):
     <div class="callout">{c['partner_close']}</div>
     {f"<h2>{c['process_h2']}</h2><ol class='steps'>{process}</ol>" if process else ""}
     {f"<h2>{c['lenders_h2']}</h2><ul class='checks'>{lenders}</ul>" if lenders else ""}
+    {lender_sheets(lang) if lenders else ""}
     {f"<h2>{t(lang,'Questions fréquentes','Frequently asked questions')}</h2><div class='faq'>{faq}</div>" if faq else ""}"""
+
+def lender_sheets(lang):
+    fr = (f"{PREFIX}/assets/docs/gns-inspect-evaluations-environnementales-preteurs.pdf", "Fiche pour les prêteurs (français, PDF)")
+    en = (f"{PREFIX}/assets/docs/gns-inspect-environmental-site-assessments-lenders.pdf", "Lender sheet (English, PDF)")
+    first, second = (fr, en) if lang == 'fr' else ((en[0], 'Lender sheet (English, PDF)'), (fr[0], 'Fiche pour les prêteurs (French, PDF)'))
+    intro = t(lang, 'Une page à transmettre à un prêteur ou à un emprunteur : les trois phases, notre façon de travailler et les accréditations.',
+              'A one-page summary to pass on to a lender or borrower: the three phases, how we work and the credentials.')
+    return f"""<div class="callout"><p>{intro}</p><p><a class="btn ghost" href="{first[0]}" download>{first[1]}</a> <a class="btn ghost" href="{second[0]}" download>{second[1]}</a></p></div>"""
 
 def category_faq(lang, c):
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c.get("faq", []))
