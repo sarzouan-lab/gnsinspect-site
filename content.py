@@ -157,7 +157,7 @@ FR_CONTACT_BODY = """
 <h2>Parlez directement à un ingénieur</h2>
 <p>Téléphone : <a href="tel:+15149652842">514-965-2842</a><br>Courriel : <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a></p>
 <p>970 Montée de Liesse, bureau 207<br>Montréal (Québec) H4T 1W7</p>
-<p>Lundi à jeudi : 8 h à 18 h<br>Vendredi : 8 h à 13 h<br>Urgences (condition dangereuse) : 7 jours sur 7.</p>
+<p>Lundi à jeudi : 8 h 30 à 18 h<br>Vendredi : 8 h 30 à 14 h<br>Urgences (condition dangereuse) : 7 jours sur 7.</p>
 <h2>Territoire desservi</h2>
 <p>Île de Montréal, Laval, Longueuil et la Rive-Sud, Rive-Nord, Laurentides et Montérégie.</p>
 """
@@ -283,7 +283,7 @@ EN_CONTACT_BODY = """
 <h2>Speak directly with an engineer</h2>
 <p>Phone: <a href="tel:+15149652842">514-965-2842</a><br>Email: <a href="mailto:info@gnsinspect.ca">info@gnsinspect.ca</a></p>
 <p>970 Montée de Liesse, Suite 207<br>Montréal, Québec H4T 1W7</p>
-<p>Monday to Thursday: 8 am to 6 pm<br>Friday: 8 am to 1 pm<br>Emergencies (dangerous condition): 7 days a week.</p>
+<p>Monday to Thursday: 8:30 am to 6 pm<br>Friday: 8:30 am to 2 pm<br>Emergencies (dangerous condition): 7 days a week.</p>
 <h2>Service area</h2>
 <p>Island of Montréal, Laval, Longueuil and the South Shore, North Shore, Laurentides and Montérégie.</p>
 """

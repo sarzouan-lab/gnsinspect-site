@@ -261,7 +261,7 @@ def footer(p):
     <li>{SITE['address']}</li>
     <li><a href="tel:{SITE['phone_tel']}">{SITE['phone']}</a></li>
     <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
-    <li>{t(lang,'Lun–jeu 8 h–18 h · Ven 8 h–13 h','Mon–Thu 8am–6pm · Fri 8am–1pm')}</li>
+    <li>{t(lang,'Lun–jeu 8 h 30–18 h · Ven 8 h 30–14 h','Mon–Thu 8:30am–6pm · Fri 8:30am–2pm')}</li>
   </ul></div>
   <div class="legal"><span>© {datetime.date.today().year} GNS Inspect. {t(lang,'Tous droits réservés.','All rights reserved.')}</span><span>{t(lang,'Membre de l’Ordre des ingénieurs du Québec','Member of the Ordre des ingénieurs du Québec')}</span></div>
 </div></footer>
@@ -281,7 +281,7 @@ def jsonld(p):
         "address": {"@type": "PostalAddress", "streetAddress": SITE["street"], "addressLocality": "Montréal",
                     "addressRegion": "QC", "postalCode": SITE["postal"], "addressCountry": "CA"},
         "areaServed": ["Montréal", "Laval", "Longueuil", "Brossard", "Westmount", "Côte Saint-Luc", "Laurentides", "Montérégie"],
-        "openingHours": ["Mo-Th 08:00-18:00", "Fr 08:00-13:00"],
+        "openingHours": ["Mo-Th 08:30-18:00", "Fr 08:30-14:00"],
         "priceRange": "$$",
     }
     graph = [org]
