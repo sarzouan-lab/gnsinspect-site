@@ -1234,6 +1234,23 @@ CATEGORY_FAQ = {
             ("How much does an energy study cost?", "The price is fixed and confirmed in writing. For an eligible analysis, Hydro-Québec reimburses up to the program caps."),
         ]},
 }
+# Closing-band headings for category pages (instead of the Bill 122 default).
+_CATEGORY_CTA = {
+    "inspections-immeubles": ("Un achat, une vente ou un financement à venir? Rapport d’ingénieur sur l’état de l’immeuble.",
+                              "Buying, selling or refinancing? Get an engineer’s report on the building’s condition."),
+    "expertise": ("Un dégât d’eau ou un vice caché? Faites-en établir la cause par un ingénieur.",
+                  "Water damage or a latent defect? Have an engineer establish the cause."),
+    "structure": ("Des travaux qui touchent la structure? Plans et calculs signés par un ingénieur.",
+                  "Work that affects the structure? Engineer-signed drawings and calculations."),
+    "mecanique": ("Un système CVAC à remplacer ou à concevoir? Parlez à nos ingénieurs.",
+                  "HVAC to replace or design? Talk to our engineers."),
+    "tests": ("Un doute sur la moisissure, le radon ou l’amiante? Faites tester avant d’agir.",
+              "Concerned about mould, radon or asbestos? Test before you act."),
+}
+for _c in CATEGORIES:
+    if _c["key"] in _CATEGORY_CTA and not _c["fr"].get("cta"):
+        _c["fr"]["cta"], _c["en"]["cta"] = _CATEGORY_CTA[_c["key"]]
+
 for _c in CATEGORIES:
     for _l in ("fr", "en"):
         if _c["key"] in CATEGORY_FAQ and not _c[_l].get("faq"):
