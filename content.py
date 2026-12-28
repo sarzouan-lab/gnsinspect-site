@@ -867,7 +867,7 @@ CATEGORIES = [
             "for": ["Acheteurs et vendeurs d’immeubles résidentiels, multilogements et commerciaux", "Prêteurs et assureurs exigeant un rapport d’ingénieur", "Syndicats et gestionnaires préparant un plan de travaux"],
             "items": [("Inspection pré-achat", "Structure, enveloppe, toiture, fondations, plomberie, électricité, CVAC; estimation des travaux à court et moyen terme."),
                       ("Inspection pré-vente", "Identifier et documenter les défauts avant la mise en marché pour éviter les renégociations."),
-                      ("Inspection pour financement", "Rapport d’état d’immeuble au format exigé par les prêteurs (Banque Scotia, Banque Nationale, Banque Laurentienne, First National, CIBC)."),
+                      ("Inspection pour financement", "Rapport d’état d’immeuble au format de la SCHL et selon la norme ASTM E2018, accepté par les prêteurs (Banque Scotia, Banque Nationale, Banque Laurentienne, First National, CIBC). Coûts des réparations immédiates et plan de remplacement des immobilisations; lettre d’autorisation de se fier au rapport pour votre prêteur sur demande."),
                       ("Inspection de toiture", "État des membranes, solins, drains et parapets; durée de vie résiduelle."),
                       ("Thermographie et drone", "Relevés infrarouges de l’enveloppe et inspection par drone des toitures et façades."),
                       ("Caméra de drain et de conduits", "Inspection vidéo des drains de fondation et des conduits de ventilation.")],
@@ -878,7 +878,7 @@ CATEGORIES = [
             "for": ["Buyers and sellers of residential, multi-unit and commercial buildings", "Lenders and insurers requiring an engineer’s report", "Syndicates and managers preparing a capital plan"],
             "items": [("Pre-purchase inspection", "Structure, envelope, roof, foundations, plumbing, electrical, HVAC; short- and medium-term work estimate."),
                       ("Pre-sale inspection", "Identify and document defects before listing to avoid renegotiation."),
-                      ("Financing inspection", "Property condition report in the format lenders require (Scotiabank, National Bank, Laurentian Bank, First National, CIBC)."),
+                      ("Financing inspection", "Property condition report in CMHC format and to ASTM E2018, accepted by lenders (Scotiabank, National Bank, Laurentian Bank, First National, CIBC). Immediate repair costs and a capital replacement plan; reliance letter for your lender on request."),
                       ("Roof inspection", "Membranes, flashings, drains and parapets; remaining service life."),
                       ("Thermography and drone", "Infrared envelope surveys and drone inspection of roofs and façades."),
                       ("Drain and duct camera", "Video inspection of foundation drains and ventilation ducts.")],
@@ -1013,6 +1013,9 @@ CATEGORIES = [
             "lenders_h2": "Pour les prêteurs",
             "lenders": ["Rapport adressé à l’emprunteur, au prêteur, ou aux deux, selon votre demande",
                         "Chaque rapport est révisé par un ingénieur de GNS Inspect avant sa remise à vous ou à votre prêteur",
+                        "Rapport signé par un ingénieur ou un autre professionnel autorisé à le signer au Québec",
+                        "Lettre d’autorisation de se fier au rapport (reliance letter) remise à votre prêteur sur demande",
+                        "Travaux de terrain et analyses couverts par l’assurance responsabilité professionnelle de notre laboratoire accrédité",
                         "Phase I conforme à CSA Z768; Phase II conforme à CSA Z769 et au Guide de caractérisation des terrains",
                         "Une Phase I est généralement considérée à jour pendant au plus un an",
                         "Une personne répond directement aux questions de l’analyste sur le rapport"],
@@ -1049,6 +1052,9 @@ CATEGORIES = [
             "lenders_h2": "For lenders",
             "lenders": ["Report addressed to the borrower, the lender, or both, as requested",
                         "Every report is reviewed by a GNS Inspect engineer before it goes to you or your lender",
+                        "Report signed by an engineer or another professional authorized to sign it in Québec",
+                        "Reliance letter for your lender, on request",
+                        "Field work and analyses covered by our accredited lab’s professional liability insurance",
                         "Phase I to CSA Z768; Phase II to CSA Z769 and the Québec site characterization guide",
                         "A Phase I is generally considered current for up to one year",
                         "One contact answers your analyst’s questions on the report"],
@@ -1131,14 +1137,14 @@ CATEGORY_FAQ = {
     "inspections-immeubles": {
         "fr": [
             ("Quelle est la différence entre un inspecteur en bâtiment et un ingénieur?", "L’inspecteur fait un examen visuel selon une norme de pratique et exclut les avis d’ingénierie. Notre rapport est signé par un ingénieur membre de l’OIQ, qui peut se prononcer sur la structure, la cause des défauts et le coût des correctifs."),
-            ("Mon prêteur exige un rapport d’état d’immeuble : le vôtre est-il accepté?", "Nos rapports sont acceptés par la Banque Scotia, la Banque Nationale, la Banque Laurentienne, First National et la CIBC. Envoyez-nous les exigences de votre prêteur : nous suivons son format."),
+            ("Mon prêteur exige un rapport d’état d’immeuble : le vôtre est-il accepté?", "Nos rapports sont acceptés par la Banque Scotia, la Banque Nationale, la Banque Laurentienne, First National et la CIBC. Nous le préparons au format de la SCHL et selon la norme ASTM E2018, et remettons à votre prêteur une lettre d’autorisation de s’y fier sur demande. Envoyez-nous ses exigences écrites : nous suivons son format."),
             ("J’ai une promesse d’achat avec une date limite : pouvez-vous suivre?", "Indiquez-nous la date limite de votre condition d’inspection dans le formulaire. Nous planifions la visite et la remise du rapport en fonction de cette date."),
             ("Inspectez-vous les plex, les immeubles à revenus et les bâtiments commerciaux?", "Oui : duplex à multilogements, immeubles à revenus, bâtiments commerciaux et industriels légers."),
             ("Combien coûte une inspection d’immeuble?", "Le prix dépend de la superficie, du nombre de logements, de l’âge et de l’accès. Nous confirmons un prix fixe par écrit avant la visite."),
         ],
         "en": [
             ("What is the difference between a home inspector and an engineer?", "A home inspector does a visual review under a standard of practice and excludes engineering opinions. Our report is signed by an engineer who is a member of the OIQ, who can give an opinion on the structure, the cause of defects and the cost of repairs."),
-            ("My lender requires a property condition report: is yours accepted?", "Our reports are accepted by Scotiabank, National Bank, Laurentian Bank, First National and CIBC. Send us your lender’s requirements and we follow its format."),
+            ("My lender requires a property condition report: is yours accepted?", "Our reports are accepted by Scotiabank, National Bank, Laurentian Bank, First National and CIBC. We prepare it in CMHC format and to ASTM E2018, and provide a reliance letter for your lender on request. Send us your lender’s written requirements and we follow its format."),
             ("My offer has an inspection deadline: can you meet it?", "Give us your inspection condition deadline in the form. We schedule the visit and the report around that date."),
             ("Do you inspect plexes, income properties and commercial buildings?", "Yes: duplexes to multi-unit buildings, income properties, commercial and light industrial buildings."),
             ("How much does a building inspection cost?", "Price depends on floor area, number of units, age and access. We confirm a fixed price in writing before the visit."),
@@ -1234,6 +1240,19 @@ CATEGORY_FAQ = {
             ("How much does an energy study cost?", "The price is fixed and confirmed in writing. For an eligible analysis, Hydro-Québec reimburses up to the program caps."),
         ]},
 }
+# Sample tables of contents offered for download on lender-facing category pages.
+_SAMPLES = {
+    "environnement": ("/assets/docs/gns-inspect-exemple-table-matieres-phase-1.pdf", "/assets/docs/gns-inspect-sample-phase-1-table-of-contents.pdf",
+                      "Exemple de table des matières d’un rapport de Phase I", "Sample Phase I report table of contents"),
+    "inspections-immeubles": ("/assets/docs/gns-inspect-exemple-table-matieres-rapport-etat-immeuble.pdf", "/assets/docs/gns-inspect-sample-property-condition-report-table-of-contents.pdf",
+                              "Exemple de table des matières d’un rapport d’état d’immeuble", "Sample property condition report table of contents"),
+}
+for _c in CATEGORIES:
+    if _c["key"] in _SAMPLES:
+        _fr, _en, _lfr, _len = _SAMPLES[_c["key"]]
+        _c["fr"]["sample"] = (_fr, _en, _lfr)
+        _c["en"]["sample"] = (_en, _fr, _len)
+
 # Closing-band headings for category pages (instead of the Bill 122 default).
 _CATEGORY_CTA = {
     "inspections-immeubles": ("Un achat, une vente ou un financement à venir? Rapport d’ingénieur sur l’état de l’immeuble.",

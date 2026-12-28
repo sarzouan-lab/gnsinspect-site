@@ -232,7 +232,7 @@ def cred(lang):
 def cta_band(lang, heading=None):
     return f"""
 <div class="cta-band"><div class="wrap">
-  <h2>{heading or t(lang, 'Votre prochaine échéance Loi 122 approche?', 'Is your next Bill 122 deadline coming up?')}</h2>
+  <h2>{heading or t(lang, 'Un projet, une échéance ou un financement à venir? Un ingénieur vous répond en 24 h.', 'A project, a deadline or a financing coming up? An engineer answers within 24 h.')}</h2>
   <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
     <a class="phone" href="tel:{SITE['phone_tel']}">{SITE['phone']}</a>
     <a class="btn" href="#devis">{t(lang,'Demander une soumission','Request a quote')}</a>
@@ -494,7 +494,7 @@ def render_service(p):
   </div>
   <aside class="sticky">{quote_form(p)}</aside>
 </div></section>
-{cta_band(lang, {'analyse': t(lang,'Votre bâtiment consomme 1 GWh ou plus par année?','Does your building use 1 GWh or more a year?'), 'mli': t(lang,'Un dossier APH Select à monter?','An MLI Select file to assemble?'), 'divulgation': t(lang,'Votre divulgation est due le 30 juin.','Your disclosure is due June 30.'), 'fonds': t(lang,'Votre étude du fonds de prévoyance est due d’ici août 2028.','Your reserve fund study is due by August 2028.'), 'carnet': t(lang,'Votre carnet d’entretien est dû d’ici août 2028.','Your maintenance log is due by August 2028.'), 'valeur': t(lang,'Votre évaluation a plus de 5 ans?','Is your appraisal more than 5 years old?'), 'charges': t(lang,'Des charges communes qui grimpent?','Common expenses climbing?')}.get(p['key']))}"""
+{cta_band(lang, {'facades': t(lang,'Votre prochaine échéance Loi 122 approche?','Is your next Bill 122 deadline coming up?'), 'stationnements': t(lang,'Votre prochaine échéance Loi 122 approche?','Is your next Bill 122 deadline coming up?'), 'analyse': t(lang,'Votre bâtiment consomme 1 GWh ou plus par année?','Does your building use 1 GWh or more a year?'), 'mli': t(lang,'Un dossier APH Select à monter?','An MLI Select file to assemble?'), 'divulgation': t(lang,'Votre divulgation est due le 30 juin.','Your disclosure is due June 30.'), 'fonds': t(lang,'Votre étude du fonds de prévoyance est due d’ici août 2028.','Your reserve fund study is due by August 2028.'), 'carnet': t(lang,'Votre carnet d’entretien est dû d’ici août 2028.','Your maintenance log is due by August 2028.'), 'valeur': t(lang,'Votre évaluation a plus de 5 ans?','Is your appraisal more than 5 years old?'), 'charges': t(lang,'Des charges communes qui grimpent?','Common expenses climbing?')}.get(p['key']))}"""
 
 def render_simple(p):
     lang, c = p["lang"], p["content"]
@@ -594,7 +594,18 @@ def category_extras(lang, c):
     {f"<h2>{c['process_h2']}</h2><ol class='steps'>{process}</ol>" if process else ""}
     {f"<h2>{c['lenders_h2']}</h2><ul class='checks'>{lenders}</ul>" if lenders else ""}
     {lender_sheets(lang) if lenders else ""}
+    {sample_html(lang, c)}
     {f"<h2>{t(lang,'Questions fréquentes','Frequently asked questions')}</h2><div class='faq'>{faq}</div>" if faq else ""}"""
+
+def sample_html(lang, c):
+    smp = c.get("sample")
+    if not smp:
+        return ""
+    own, other, label = smp
+    other_label = t(lang, "English version (PDF)", "French version (PDF)")
+    intro = t(lang, "Voyez à quoi ressemble le rapport avant de commander : la table des matières type, sans information de client.",
+              "See what the report looks like before you order: the standard table of contents, with no client information.")
+    return f"""<div class="callout"><p>{intro}</p><p><a class="btn ghost" href="{PREFIX}{own}" download>{label} (PDF)</a> <a class="btn ghost" href="{PREFIX}{other}" download>{other_label}</a></p></div>"""
 
 def lender_sheets(lang):
     fr = (f"{PREFIX}/assets/docs/gns-inspect-evaluations-environnementales-preteurs.pdf", "Fiche pour les prêteurs (français, PDF)")
@@ -625,7 +636,7 @@ def render_category(p):
     {tool_html(lang, p['key'])}
     <h2>{t(lang,'Pour qui','Who it is for')}</h2><ul class="checks">{who}</ul>
     <h2>{t(lang,'Nos services','Our services')}</h2><ol class="steps">{items}</ol>
-    {category_extras(lang, c) if c.get('partner') else cred(lang) + category_faq(lang, c)}
+    {category_extras(lang, c) if c.get('partner') else cred(lang) + sample_html(lang, c) + category_faq(lang, c)}
     <h2>{t(lang,'Autres domaines','Other practice areas')}</h2><ul>{others}</ul>
   </div>
   <aside class="sticky">{quote_form(p)}</aside>
